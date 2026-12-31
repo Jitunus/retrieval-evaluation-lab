@@ -1,0 +1,172 @@
+{
+  "backup-restore": [
+    "pg-backup-restore",
+    "pg-wal-archiving-pitR",
+    "disaster-recovery-rto-rpo"
+  ],
+  "browser-cors-error": [
+    "cors-configuration-guide",
+    "cdn-cache-invalidation",
+    "api-key-lifecycle"
+  ],
+  "cache-ambiguous": [
+    "read-through-cache-pattern",
+    "cdn-cache-invalidation",
+    "jwt-rotation-guide"
+  ],
+  "canary-rollback": [
+    "canary-rollback-sop",
+    "zero-downtime-deploy-checklist",
+    "release-changelog-q3"
+  ],
+  "compromised-jwt-revoke": [
+    "jwt-revocation-strategies",
+    "pg-password-rotation",
+    "secret-leak-response"
+  ],
+  "customer-api-key-rotate": [
+    "api-key-lifecycle",
+    "jwt-rotation-guide",
+    "kms-envelope-encryption"
+  ],
+  "db-bloat-wraparound": [
+    "pg-vacuum-bloat",
+    "cursor-pagination-api",
+    "queue-poison-message-alert"
+  ],
+  "db-conn-exhausted": [
+    "pg-connection-pooling",
+    "pg-failover-runbook",
+    "oauth-token-troubleshooting"
+  ],
+  "db-deadlock-timeout": [
+    "pg-lock-contention",
+    "sqlite-wal-concurrency",
+    "db-query-timeout-guide"
+  ],
+  "db-failover": [
+    "pg-failover-runbook",
+    "pg-overview-notes",
+    "db-read-replica-routing"
+  ],
+  "deploy-dropped-requests": [
+    "graceful-shutdown-sigterm",
+    "zero-downtime-deploy-checklist",
+    "pg-zero-downtime-migration"
+  ],
+  "duplicate-payment-post": [
+    "idempotency-keys-api",
+    "grpc-deadline-propagation",
+    "tail-latency-hedging"
+  ],
+  "gateway-502-504": [
+    "ingress-502-504-guide",
+    "connection-keepalive-tuning",
+    "http-timeout-retries"
+  ],
+  "infra-manual-drift": [
+    "terraform-state-drift",
+    "terraform-module-versioning",
+    "cloud-cost-rightsizing"
+  ],
+  "kafka-backlog": [
+    "kafka-consumer-lag",
+    "pg-partitioning-strategy",
+    "nosql-hot-partition"
+  ],
+  "key-rotation-ambiguous": [
+    "jwt-rotation-guide",
+    "api-key-lifecycle",
+    "security-key-inventory"
+  ],
+  "pod-exit-137": [
+    "k8s-oomkilled-debugging",
+    "mfa-recovery-flow",
+    "k8s-hpa-autoscaling"
+  ],
+  "pod-startup-loop": [
+    "k8s-probes-guide",
+    "k8s-crashloopbackoff",
+    "circuit-breaker-pattern"
+  ],
+  "poison-message-dlq": [
+    "rabbitmq-dlq-reprocessing",
+    "queue-poison-message-alert",
+    "webhook-retry-backoff"
+  ],
+  "purge-edge-assets": [
+    "cdn-cache-invalidation",
+    "compression-gzip-brotli",
+    "api-auth-key-deprecation"
+  ],
+  "python-rss-growth": [
+    "python-memory-leak-debug",
+    "k8s-oomkilled-debugging",
+    "python-virtualenv-setup"
+  ],
+  "rate-limit-headers": [
+    "rate-limit-policy",
+    "rate-limit-client-backoff",
+    "http-timeout-retries"
+  ],
+  "redis-memory": [
+    "redis-eviction-tuning",
+    "read-through-cache-pattern",
+    "redis-persistence-rdb-aof"
+  ],
+  "safe-schema-change": [
+    "pg-zero-downtime-migration",
+    "search-index-alias-swap",
+    "zero-downtime-deploy-checklist"
+  ],
+  "saml-login-outage": [
+    "sso-certificate-expiry",
+    "sso-saml-onboarding",
+    "ssh-key-management"
+  ],
+  "secret-leaked-git": [
+    "secret-leak-response",
+    "jwt-revocation-strategies",
+    "pg-password-rotation"
+  ],
+  "slow-sql-explain": [
+    "pg-index-tuning",
+    "search-index-alias-swap",
+    "service-latency-debugging"
+  ],
+  "ssh-static-keys": [
+    "ssh-key-management",
+    "api-auth-key-deprecation",
+    "security-key-inventory"
+  ],
+  "stale-reads-replica": [
+    "db-read-replica-routing",
+    "pg-streaming-replication-lag",
+    "pg-failover-runbook"
+  ],
+  "thundering-herd-cache": [
+    "cache-stampede-mitigation",
+    "jwt-rotation-guide",
+    "redis-cluster-sharding"
+  ],
+  "timeout-ambiguous": [
+    "db-query-timeout-guide",
+    "http-timeout-retries",
+    "tail-latency-hedging"
+  ],
+  "tls-renewal": [
+    "tls-cert-renewal",
+    "security-key-inventory",
+    "incident-oncall-handover"
+  ],
+  "token-rotation": [
+    "jwt-rotation-guide",
+    "security-key-inventory",
+    "jwt-revocation-strategies"
+  ],
+  "webhook-lag": [
+    "webhook-retry-backoff",
+    "webhook-delivery-metrics",
+    "http-timeout-retries"
+  ]
+}

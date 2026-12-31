@@ -68,5 +68,575 @@
     "id": "new-hire-onboarding",
     "title": "Backend Engineer Onboarding Guide",
     "body": "First-week setup checklist for new backend engineers: request repository access, install local Python tools, run unit tests, configure staging API tokens, and shadow one deployment and on-call shift."
+  },
+  {
+    "id": "pg-vacuum-bloat",
+    "title": "PostgreSQL Autovacuum and Table Bloat Remediation",
+    "body": "Fix degraded sequential scan speed caused by dead tuples and transaction ID wraparound risk. Tune autovacuum_vacuum_scale_factor per hot table, inspect pg_stat_user_tables, and reclaim space online without locking writes."
+  },
+  {
+    "id": "pg-index-tuning",
+    "title": "Composite Index Design and EXPLAIN ANALYZE Guide",
+    "body": "Speed up slow SQL queries by ordering B-tree composite index columns by equality then range predicates. Spot missing indexes, high buffer reads, and misestimated row counts with EXPLAIN (ANALYZE, BUFFERS)."
+  },
+  {
+    "id": "pg-connection-pooling",
+    "title": "PgBouncer Connection Pooling Configuration",
+    "body": "Eliminate max_connections exhaustion under bursty microservices traffic by deploying PgBouncer in transaction pooling mode. Watch out for prepared statement incompatibilities and tune default_pool_size carefully."
+  },
+  {
+    "id": "pg-zero-downtime-migration",
+    "title": "Zero-Downtime Schema Migration Pattern",
+    "body": "Roll out relational schema changes safely with the expand-and-contract pattern. Add nullable columns first, backfill in small batches, create indexes concurrently, deploy reader updates, and drop obsolete columns last."
+  },
+  {
+    "id": "pg-partitioning-strategy",
+    "title": "Time-Series Table Partitioning in PostgreSQL",
+    "body": "Manage multi-billion-row event tables using declarative monthly range partitions. Enable partition pruning for dashboard queries and archive cold partitions to object storage before detaching them."
+  },
+  {
+    "id": "pg-password-rotation",
+    "title": "Database Service Password Rotation Procedure",
+    "body": "Rotate PostgreSQL application role credentials without outage using dual active passwords. Update secret store entries, restart stateless workers gradually, verify zero auth failures, and revoke the old role password."
+  },
+  {
+    "id": "pg-lock-contention",
+    "title": "Diagnosing PostgreSQL Lock Contention and Deadlocks",
+    "body": "Investigate blocked writes and sudden query timeouts by querying pg_locks joined with pg_stat_activity. Identify long-running idle-in-transaction sessions and set lock_timeout guards on DDL migrations."
+  },
+  {
+    "id": "pg-streaming-replication-lag",
+    "title": "Debugging Streaming Replication Lag",
+    "body": "Resolve stale read-replica results when WAL replay falls behind the primary node. Inspect pg_stat_replication byte lag, check disk IOPS saturation, and monitor replication slots that retain excess WAL segments."
+  },
+  {
+    "id": "mysql-innodb-tuning",
+    "title": "MySQL InnoDB Buffer Pool Sizing",
+    "body": "Configure innodb_buffer_pool_size and redo log capacity for transactional MySQL workloads. Reduce disk thrashing during peak writes and verify hit ratios exceed 99 percent."
+  },
+  {
+    "id": "sqlite-wal-concurrency",
+    "title": "SQLite Write-Ahead Logging for Local Tools",
+    "body": "Enable PRAGMA journal_mode=WAL to allow concurrent readers alongside a single writer in embedded SQLite databases. Configure busy_timeout to handle short lock waits gracefully."
+  },
+  {
+    "id": "cloud-db-region-migration",
+    "title": "Cross-Region Database Migration Checklist",
+    "body": "Move production databases between cloud regions using logical replication cutover. Benchmark cross-region network latency, run checksum parity checks, lower DNS TTLs ahead of cutover, and keep reverse sync ready."
+  },
+  {
+    "id": "nosql-hot-partition",
+    "title": "Fixing Hot Partition Keys in DynamoDB",
+    "body": "Prevent write throttling caused by uneven shard traffic on sequential tenant keys. Apply write sharding suffixes, cache frequently read metadata, and inspect consumed capacity metrics per partition."
+  },
+  {
+    "id": "search-index-alias-swap",
+    "title": "Zero-Downtime Search Index Rebuilding",
+    "body": "Reindex full-text search documents into a versioned index with updated analyzer mappings, verify query relevance offline, then atomically swap the read alias to prevent downtime or stale schema errors."
+  },
+  {
+    "id": "db-query-timeout-guide",
+    "title": "Setting Database Query Timeout Budgets",
+    "body": "Prevent cascading latency spikes by setting statement_timeout on web endpoints separately from batch analytics roles. Cancel runaway aggregations early and emit structured slow-query logs."
+  },
+  {
+    "id": "api-key-lifecycle",
+    "title": "Customer API Key Rotation and Scoping",
+    "body": "Generate hashed API keys with least-privilege scopes and explicit expiration dates. Support overlapping primary and secondary keys during rotation so customer integrations migrate without service disruption."
+  },
+  {
+    "id": "ssh-key-management",
+    "title": "SSH Bastion Key Rotation and Certificate Auth",
+    "body": "Replace long-lived static SSH keys with short-lived SSH certificates signed by an internal certificate authority. Audit bastion login events and revoke departed engineers automatically via SSO group sync."
+  },
+  {
+    "id": "mtls-service-mesh",
+    "title": "Mutual TLS Between Microservices",
+    "body": "Enforce encrypted, authenticated service-to-service traffic using mutual TLS certificates issued by SPIFFE identities. Configure automatic leaf rotation every 24 hours and verify fallback alert thresholds."
+  },
+  {
+    "id": "rbac-permission-model",
+    "title": "Designing Role-Based Access Control (RBAC)",
+    "body": "Model tenant roles and fine-grained resource permissions cleanly without role explosion. Separate read, write, and admin scopes, enforce checks server-side, and log denied access attempts for compliance audits."
+  },
+  {
+    "id": "sso-saml-onboarding",
+    "title": "Enterprise SSO SAML Integration Guide",
+    "body": "Connect customer identity providers using SAML 2.0 metadata exchange, assertion consumer URLs, and encrypted signing certificates. Test clock skew tolerance, JIT provisioning, and IdP-initiated logout edge cases."
+  },
+  {
+    "id": "secret-leak-response",
+    "title": "Leaked Secret and Credential Compromise Runbook",
+    "body": "Immediate containment checklist when an API key, token, or password is committed to Git. Revoke the credential immediately, rotate dependent secrets, scan audit logs for unauthorized usage, and enable push protection."
+  },
+  {
+    "id": "kms-envelope-encryption",
+    "title": "KMS Envelope Encryption for Sensitive Fields",
+    "body": "Encrypt customer PII with per-record data encryption keys wrapped by a cloud KMS master key. Rotate master keys annually and decrypt fields strictly inside authorized backend boundaries."
+  },
+  {
+    "id": "cors-configuration-guide",
+    "title": "Configuring CORS Safely for Browser Clients",
+    "body": "Avoid wildcard Access-Control-Allow-Origin headers on credentialed APIs. Whitelist exact frontend origins, cache preflight OPTIONS responses, and restrict allowed methods and headers explicitly."
+  },
+  {
+    "id": "csrf-protection-cookies",
+    "title": "CSRF Protection with SameSite Cookies",
+    "body": "Defend cookie-authenticated web apps against cross-site request forgery by combining SameSite=Lax cookies, origin header checks, and anti-CSRF synchronizer tokens on state-changing requests."
+  },
+  {
+    "id": "audit-log-integrity",
+    "title": "Immutable Security Audit Log Architecture",
+    "body": "Stream authentication, privilege change, and secret access events into append-only storage with object lock retention. Sign daily manifests with SHA-256 digests to detect tampering during compliance reviews."
+  },
+  {
+    "id": "webhook-hmac-signing",
+    "title": "Verifying Webhook Signatures with HMAC",
+    "body": "Authenticate outbound webhook payloads using HMAC-SHA256 signatures and timestamp replay protection. Compare digests in constant time and allow dual signing secrets during key rotation windows."
+  },
+  {
+    "id": "auth-provider-migration",
+    "title": "Migrating Legacy Session Auth to OAuth 2.0",
+    "body": "Transition monolithic session cookies to OAuth 2.0 with PKCE incrementally. Dual-validate legacy and bearer tokens during rollout, map user IDs deterministically, and retire session tables after full adoption."
+  },
+  {
+    "id": "csp-header-hardening",
+    "title": "Content Security Policy Hardening Checklist",
+    "body": "Mitigate XSS attacks by deploying Content-Security-Policy in report-only mode first. Replace unsafe-inline scripts with nonces, pin allowed script origins, and monitor violation reports."
+  },
+  {
+    "id": "dependency-vuln-triage",
+    "title": "Container and Dependency Vulnerability Triage",
+    "body": "Evaluate CVE advisories by reachability, exploitability, and exposure before opening emergency patches. Upgrade vulnerable packages, rebuild slim base images, and record waivers with expiration dates."
+  },
+  {
+    "id": "mfa-recovery-flow",
+    "title": "MFA Enrollment and Recovery Code Security",
+    "body": "Support WebAuthn passkeys and TOTP authenticators alongside single-use hashed recovery codes. Rate-limit verification attempts and trigger security notifications whenever a factor is removed."
+  },
+  {
+    "id": "tls-cipher-standards",
+    "title": "Deprecated TLS 1.0/1.1 Shutdown Guide",
+    "body": "Disable legacy TLS protocol versions and weak CBC ciphers on load balancers. Analyze client handshake telemetry first, communicate deadlines to enterprise callers, and require TLS 1.2 or 1.3."
+  },
+  {
+    "id": "cache-stampede-mitigation",
+    "title": "Preventing Cache Stampede on Hot Keys",
+    "body": "Stop thundering herds when popular cached items expire simultaneously. Combine request coalescing (singleflight locks), probabilistic early refresh, and stale-while-revalidate fallbacks."
+  },
+  {
+    "id": "read-through-cache-pattern",
+    "title": "Write-Through vs Cache-Aside Patterns",
+    "body": "Compare lazy cache-aside reads with eager write-through updates for user profile services. Handle dual-write consistency races using versioned cache keys and short TTL safety nets."
+  },
+  {
+    "id": "browser-http-caching",
+    "title": "HTTP Cache-Control and ETag Strategy",
+    "body": "Use immutable max-age headers for fingerprinted JS/CSS bundles and ETag conditional requests for dynamic JSON endpoints. Verify Vary headers include Accept-Encoding and authorization boundaries."
+  },
+  {
+    "id": "dns-cache-ttl-cutover",
+    "title": "DNS Caching and TTL Planning for Cutovers",
+    "body": "Lower DNS record TTLs to 60 seconds at least one day before load balancer IP cutovers. Remember stubborn client resolvers ignore very short TTLs, so keep both endpoints serving during transition."
+  },
+  {
+    "id": "python-memory-leak-debug",
+    "title": "Debugging Memory Leaks in Python Services",
+    "body": "Track steady RSS growth with tracemalloc snapshots and objgraph reference chains. Watch for unbounded module-level caches, circular references holding large buffers, and unclosed HTTP client sessions."
+  },
+  {
+    "id": "cpu-profiling-flamegraphs",
+    "title": "Profiling High CPU Services with Flamegraphs",
+    "body": "Capture low-overhead sampling profiles in production to isolate hot serialization loops, regex backtracking, and redundant JSON parsing. Compare before-and-after flamegraphs to verify latency wins."
+  },
+  {
+    "id": "redis-cluster-sharding",
+    "title": "Redis Cluster Slot Migration and Resharding",
+    "body": "Scale in-memory throughput by partitioning hash slots across Redis shards. Use hash tags for multi-key commands and watch for cross-slot errors and hot-key skew after scaling out."
+  },
+  {
+    "id": "object-storage-lifecycle",
+    "title": "Object Storage Lifecycle and Retention Rules",
+    "body": "Reduce cloud storage spend by transitioning aged logs and snapshots from standard tier to infrequent access and archive storage. Confirm legal-hold policies override automatic deletion rules."
+  },
+  {
+    "id": "async-io-event-loop",
+    "title": "Avoiding Event Loop Blocking in Async Python",
+    "body": "Prevent tail-latency spikes when synchronous disk I/O, CPU compression, or blocking DB drivers stall an asyncio event loop. Offload blocking work to thread pools and enable slow-callback debug alerts."
+  },
+  {
+    "id": "compression-gzip-brotli",
+    "title": "Choosing Gzip vs Brotli for API Responses",
+    "body": "Enable Brotli compression for static frontend assets and fast gzip or zstd levels for dynamic JSON APIs. Skip compressing already-compressed binary payloads and tiny responses under 1 KB."
+  },
+  {
+    "id": "connection-keepalive-tuning",
+    "title": "HTTP Keep-Alive and Upstream Connection Reuse",
+    "body": "Lower p95 request latency by reusing persistent TCP/TLS connections across internal HTTP clients. Set idle timeouts below upstream load balancer close timeouts to avoid sporadic 502 reset errors."
+  },
+  {
+    "id": "tail-latency-hedging",
+    "title": "Cutting Tail Latency with Request Hedging",
+    "body": "Reduce p99 read latency on multi-replica storage calls by issuing a hedged retry after the p95 delay threshold. Restrict hedging strictly to idempotent reads and cap total retry amplification."
+  },
+  {
+    "id": "k8s-oomkilled-debugging",
+    "title": "Troubleshooting Kubernetes OOMKilled Pods",
+    "body": "Diagnose exit code 137 container restarts caused by hitting cgroup memory limits. Compare peak RSS metrics against requests/limits, inspect JVM or Python allocator overhead, and fix leaking worker buffers."
+  },
+  {
+    "id": "k8s-crashloopbackoff",
+    "title": "Resolving Kubernetes CrashLoopBackOff Errors",
+    "body": "Inspect previous container logs, termination reasons, and misconfigured environment secrets when pods repeatedly fail startup. Distinguish failing liveness probes from bad entrypoint commands."
+  },
+  {
+    "id": "k8s-probes-guide",
+    "title": "Configuring Liveness, Readiness, and Startup Probes",
+    "body": "Prevent unnecessary restart loops by separating slow initialization checks (startupProbe), traffic gating (readinessProbe), and deadlock recovery (livenessProbe). Avoid checking fragile external dependencies inside liveness probes."
+  },
+  {
+    "id": "k8s-hpa-autoscaling",
+    "title": "Horizontal Pod Autoscaler Tuning Best Practices",
+    "body": "Scale stateless deployments smoothly using CPU, memory, or custom queue-depth metrics. Configure stabilization windows to prevent thrashing and verify accurate container resource requests first."
+  },
+  {
+    "id": "blue-green-deployment",
+    "title": "Blue-Green Deployment Strategy and Rollback",
+    "body": "Run two identical production environments side by side and switch load balancer routing once smoke tests pass on the green fleet. Keep the blue environment warm for instant rollback if anomalies emerge."
+  },
+  {
+    "id": "feature-flags-killswitch",
+    "title": "Feature Flag Rollouts and Emergency Kill Switches",
+    "body": "Decouple code deployment from feature release using percentage-based targeting and tenant allowlists. Maintain kill switches for risky paths and schedule cleanup tickets for permanent flags."
+  },
+  {
+    "id": "terraform-state-drift",
+    "title": "Detecting and Fixing Terraform State Drift",
+    "body": "Reconcile infrastructure changed manually in the cloud console by running scheduled terraform plan checks. Import orphaned resources cleanly, lock remote state in object storage, and block direct console edits."
+  },
+  {
+    "id": "docker-image-slimming",
+    "title": "Building Smaller Multi-Stage Docker Images",
+    "body": "Cut CI push times and attack surface using multi-stage builds, pinned digest base images, and non-root runtime users. Order Dockerfile layers from least to most frequently changed to maximize layer cache hits."
+  },
+  {
+    "id": "ci-flaky-test-quarantine",
+    "title": "Managing Flaky Tests in CI Pipelines",
+    "body": "Protect developer trust in pull request checks by tracking intermittent failures caused by race conditions, shared temp files, or clock dependencies. Quarantine repeat offenders while fixing root causes."
+  },
+  {
+    "id": "ci-build-caching",
+    "title": "Speeding Up CI Builds with Dependency Caching",
+    "body": "Cache immutable package artifacts keyed on lockfile hashes and run lint, unit, and integration suites in parallel jobs. Monitor cache hit rates to prevent stale or bloated restore steps."
+  },
+  {
+    "id": "graceful-shutdown-sigterm",
+    "title": "Graceful Shutdown and SIGTERM Handling",
+    "body": "Eliminate dropped requests during rolling deploys by stopping listener intake, failing readiness checks, draining in-flight HTTP calls within terminationGracePeriodSeconds, and flushing telemetry buffers."
+  },
+  {
+    "id": "pod-disruption-budgets",
+    "title": "Pod Disruption Budgets for Node Maintenance",
+    "body": "Keep critical services available during cluster upgrades by setting minAvailable or maxUnavailable constraints. Combine PDBs with anti-affinity rules spread across availability zones."
+  },
+  {
+    "id": "ingress-502-504-guide",
+    "title": "Diagnosing Ingress 502 Bad Gateway and 504 Timeouts",
+    "body": "Separate upstream connection resets (502) from backend deadline expirations (504). Check pod readiness flaps, keep-alive timeout mismatches, slow downstream queries, and proxy buffer limits."
+  },
+  {
+    "id": "cloud-cost-rightsizing",
+    "title": "Cloud Compute Rightsizing and Spot Workloads",
+    "body": "Cut infrastructure waste by matching instance families to actual CPU and memory utilization histograms. Move interruptible batch jobs to spot capacity with checkpointing."
+  },
+  {
+    "id": "artifact-signing-supplychain",
+    "title": "Signing Release Artifacts and SBOM Generation",
+    "body": "Verify build provenance by generating CycloneDX SBOMs and signing container images in CI with keyless Sigstore signatures. Enforce admission checks before promoting images to production."
+  },
+  {
+    "id": "env-config-management",
+    "title": "Managing Environment Configuration Across Stages",
+    "body": "Keep dev, staging, and production settings consistent through typed schema validation at startup. Store secrets separately from checked-in config files and fail fast on missing variables."
+  },
+  {
+    "id": "kafka-consumer-lag",
+    "title": "Troubleshooting Kafka Consumer Group Lag",
+    "body": "Fix growing event processing backlogs by inspecting per-partition lag, slow downstream DB writes, and frequent consumer rebalances. Tune max.poll.interval.ms and add partitions when throughput caps out."
+  },
+  {
+    "id": "rabbitmq-dlq-reprocessing",
+    "title": "RabbitMQ Dead-Letter Queue Reprocessing",
+    "body": "Route poison-pill messages into a dead-letter exchange after bounded retries instead of stalling workers. Inspect failure headers, fix the bug, and replay DLQ entries at a controlled rate."
+  },
+  {
+    "id": "idempotency-keys-api",
+    "title": "Idempotency Keys for Safe Payment Retries",
+    "body": "Prevent duplicate charges when clients retry timed-out POST requests over flaky networks. Store client-generated idempotency keys atomically alongside response payloads and return cached outcomes on replay."
+  },
+  {
+    "id": "queue-rate-limiting",
+    "title": "Backpressure and Worker Queue Rate Limiting",
+    "body": "Protect fragile third-party APIs by throttling background worker concurrency with token buckets. Shed low-priority jobs during spikes so urgent notifications keep flowing."
+  },
+  {
+    "id": "email-sending-throttle",
+    "title": "Transactional Email Rate Limits and Warmup",
+    "body": "Avoid ISP deferrals and spam blocks by ramping sending volume gradually, honoring provider per-second quotas, separating marketing from transactional IP pools, and handling soft bounce backoff."
+  },
+  {
+    "id": "cursor-pagination-api",
+    "title": "Cursor vs Offset Pagination for Large Lists",
+    "body": "Avoid slow OFFSET scans and duplicate items during concurrent inserts by using opaque keyset cursors sorted on indexed (created_at, id) tuples. Return next_cursor and stable total estimates."
+  },
+  {
+    "id": "graphql-n-plus-one",
+    "title": "Solving GraphQL N+1 Query Problems",
+    "body": "Batch per-field database lookups inside DataLoader instances scoped to each request. Enforce query depth and complexity limits to block expensive nested graph traversals."
+  },
+  {
+    "id": "grpc-deadline-propagation",
+    "title": "gRPC Timeouts and Deadline Propagation",
+    "body": "Pass remaining request deadlines downstream across microservice hops so timed-out work stops immediately instead of wasting CPU. Map DEADLINE_EXCEEDED cleanly to client-facing errors."
+  },
+  {
+    "id": "http-timeout-retries",
+    "title": "Configuring HTTP Client Timeouts and Retries",
+    "body": "Always define separate connect and read timeouts on outbound HTTP requests. Retry only idempotent failures (429, 502, 503, 504) using capped exponential backoff with jitter and retry budgets."
+  },
+  {
+    "id": "api-versioning-deprecation",
+    "title": "REST API Versioning and Deprecation Policy",
+    "body": "Evolve public APIs safely by keeping additive fields backwards compatible and announcing breaking changes with Sunset headers. Track remaining traffic by client version before decommissioning endpoints."
+  },
+  {
+    "id": "circuit-breaker-pattern",
+    "title": "Circuit Breaker Pattern for Failing Dependencies",
+    "body": "Fail fast when an upstream dependency exhibits sustained error rates so caller thread pools do not saturate. Transition cleanly between closed, open, and half-open probe states."
+  },
+  {
+    "id": "outbox-event-publishing",
+    "title": "Transactional Outbox for Reliable Event Publishing",
+    "body": "Guarantee database writes and broker messages never diverge by inserting domain events into an outbox table in the same SQL transaction. A relay process publishes committed rows with at-least-once delivery."
+  },
+  {
+    "id": "webhook-endpoint-timeouts",
+    "title": "Designing Fast Customer Webhook Receivers",
+    "body": "Acknowledge incoming webhooks with HTTP 202 within two seconds after signature verification, then enqueue processing asynchronously so slow handlers never trigger duplicate sender retries."
+  },
+  {
+    "id": "batch-job-checkpointing",
+    "title": "Checkpointing Long-Running Batch Jobs",
+    "body": "Make ETL backfills resumable after worker restarts by committing cursor checkpoints periodically, keeping writes idempotent, and separating poison records for offline inspection."
+  },
+  {
+    "id": "api-gateway-throttling",
+    "title": "API Gateway Burst Limits and Per-Tenant Quotas",
+    "body": "Isolate noisy neighbors at the edge gateway using sliding-window counters keyed on tenant ID and route group. Emit metrics on rejected 429 requests to differentiate attacks from growth."
+  },
+  {
+    "id": "schema-registry-compat",
+    "title": "Event Schema Compatibility with Avro and Protobuf",
+    "body": "Block breaking Kafka payload changes in CI by enforcing backward and forward compatibility rules inside the schema registry. Prefer optional fields with safe defaults over renames."
+  },
+  {
+    "id": "slo-error-budget-policy",
+    "title": "SLOs, SLIs, and Error Budget Burn Alerts",
+    "body": "Measure user-facing availability and latency SLIs rather than raw CPU alerts. Trigger multi-window burn-rate paging when error budget consumption threatens monthly reliability targets."
+  },
+  {
+    "id": "distributed-tracing-otel",
+    "title": "Distributed Tracing with OpenTelemetry",
+    "body": "Propagate W3C traceparent headers across HTTP and queue boundaries to inspect end-to-end latency waterfalls. Use tail-based sampling to retain slow requests and errors while capping ingestion costs."
+  },
+  {
+    "id": "structured-logging-guide",
+    "title": "Structured JSON Logging and Redaction Rules",
+    "body": "Emit machine-parseable JSON logs with trace_id, request_id, latency_ms, and error codes. Scrub passwords, bearer tokens, cookies, and PII before logs leave the application process."
+  },
+  {
+    "id": "log-rotation-retention",
+    "title": "Log Rotation, Archival, and Retention Policy",
+    "body": "Prevent filled root disks by rotating local container logs by size and age. Ship compressed archives to tiered storage for 90-day audit retention while keeping hot search indexes lean."
+  },
+  {
+    "id": "alert-fatigue-cleanup",
+    "title": "Reducing Alert Fatigue and Pager Noise",
+    "body": "Audit weekly paging alerts for actionability, duplicate symptoms, and flapping thresholds. Move non-urgent warnings to ticket queues and require a runbook link for every high-severity page."
+  },
+  {
+    "id": "blameless-postmortem-template",
+    "title": "Blameless Incident Postmortem Template",
+    "body": "Document incident timeline, customer impact, contributing factors, detection gaps, and concrete remediation owners after every severity-1 or severity-2 outage. Track follow-up items to completion."
+  },
+  {
+    "id": "oncall-schedule-rotation",
+    "title": "On-Call Schedule Rotation and Escalation Policy",
+    "body": "Balance engineering workload using weekly primary and secondary on-call rotations across time zones. Define clear escalation timeouts, swap procedures, and recovery time after overnight pages."
+  },
+  {
+    "id": "synthetic-canary-monitoring",
+    "title": "Synthetic Uptime Probes and Login Checks",
+    "body": "Detect regional outages before users report them by running headless synthetic transactions every minute from multiple global locations. Alert when two consecutive probes fail."
+  },
+  {
+    "id": "chaos-fault-injection",
+    "title": "Safe Fault Injection and Game Day Drills",
+    "body": "Validate failover playbooks by injecting controlled packet loss, replica crashes, and dependency timeouts during scheduled game days. Abort drills automatically if live error budgets degrade."
+  },
+  {
+    "id": "metrics-cardinality-control",
+    "title": "Controlling High-Cardinality Prometheus Metrics",
+    "body": "Stop TSDB memory blowups caused by placing user IDs, request IDs, or unbounded URLs inside metric labels. Aggregate high-cardinality diagnostics in logs and traces instead."
+  },
+  {
+    "id": "status-page-comms",
+    "title": "Customer Incident Communication Playbook",
+    "body": "Publish clear, jargon-free status page updates within 15 minutes of confirming an outage. State affected features, known workarounds, next update time, and confirm full recovery clearly."
+  },
+  {
+    "id": "disaster-recovery-rto-rpo",
+    "title": "Disaster Recovery Planning: RTO and RPO Targets",
+    "body": "Define maximum acceptable downtime (RTO) and data loss window (RPO) per service tier. Verify multi-region backup restores quarterly and track actual recovery timings against targets."
+  },
+  {
+    "id": "runbook-authoring-standard",
+    "title": "Writing Clear Operational Runbooks",
+    "body": "Keep incident runbooks scannable under pressure: list prerequisites, exact copy-paste diagnostic commands, decision trees, rollback steps, and escalation contacts. Review quarterly."
+  },
+  {
+    "id": "python-virtualenv-setup",
+    "title": "Local Python Tooling and Testing Standards",
+    "body": "Standardize local development with Python 3.12 virtual environments, pinned lockfiles, ruff formatting, type checks, and deterministic unit tests runnable offline with zero cloud keys."
+  },
+  {
+    "id": "git-pr-review-checklist",
+    "title": "Pull Request Review and Merge Guidelines",
+    "body": "Keep PRs focused and reviewable with tests covering regressions, clear commit messages, backwards-compatible migrations, and explicit rollout notes for risky production changes."
+  },
+  {
+    "id": "rag-retrieval-evaluation",
+    "title": "Evaluating RAG Retrieval Quality Offline",
+    "body": "Measure document ranking quality before deploying prompt or embedding updates using graded relevance judgments, Precision@k, Recall@k, MRR, and NDCG@k. Track unjudged results and per-query regressions."
+  },
+  {
+    "id": "annual-platform-roadmap",
+    "title": "Annual Platform Reliability Roadmap Summary",
+    "body": "Executive overview covering cloud cost savings, database failover automation, search relevance tuning, Kubernetes autoscaling, API gateway quotas, security audit readiness, log retention, incident postmortems, developer onboarding, and hiring plans."
+  },
+  {
+    "id": "service-catalog-index",
+    "title": "Internal Engineering Service Catalog Index",
+    "body": "Directory linking payment APIs, webhook dispatcher, notification emailer, auth token service, Redis session cache, CDN edge config, PostgreSQL primary cluster, Kafka event bus, search indexer, and Grafana dashboards to owning teams."
+  },
+  {
+    "id": "load-balancer-timeouts",
+    "title": "Load Balancer Idle Timeout Best Practices",
+    "body": "Align idle connection timeouts across CDN, load balancer, ingress proxy, and app server layers to eliminate intermittent reset errors during long polling or slow uploads."
+  },
+  {
+    "id": "api-auth-key-deprecation",
+    "title": "Legacy Static API Token Deprecation Notice",
+    "body": "Sunset plan for un-scoped static API tokens in favor of short-lived OAuth bearer tokens and scoped customer keys. Includes migration checklist and 401 troubleshooting pointers."
+  },
+  {
+    "id": "cache-headers-api-gateway",
+    "title": "Edge Gateway Response Caching Rules",
+    "body": "Enable micro-caching for anonymous GET catalog endpoints at the API gateway. Never cache responses carrying Set-Cookie or Authorization headers to prevent cross-tenant leaks."
+  },
+  {
+    "id": "db-read-replica-routing",
+    "title": "Read-After-Write Consistency with Replicas",
+    "body": "Stop users from seeing stale edits after form submissions by pinning session reads to the primary PostgreSQL database for five seconds before routing back to standby replicas."
+  },
+  {
+    "id": "queue-poison-message-alert",
+    "title": "Alerting on Dead-Letter Queue Growth",
+    "body": "Notify service owners whenever dead-letter queue depth rises above zero for five minutes. Include sample message metadata, original queue name, and safe replay command links."
+  },
+  {
+    "id": "security-key-inventory",
+    "title": "Cryptographic Key and Certificate Inventory",
+    "body": "Central inventory tracking TLS certificates, JWT signing keys, SSH CAs, HMAC webhook secrets, and KMS master keys with owners, rotation cadence, and automated expiry alerts."
+  },
+  {
+    "id": "k8s-node-disk-pressure",
+    "title": "Resolving Kubernetes Node DiskPressure Evictions",
+    "body": "Recover evicted pods when worker nodes run out of ephemeral disk due to unrotated container logs, unused image layers, or unbounded /tmp writes. Prune caches and enforce log rotation limits."
+  },
+  {
+    "id": "search-synonym-expansion",
+    "title": "Managing Search Synonyms and Query Expansion",
+    "body": "Improve recall when users type alternate terms like outage vs downtime, auth vs login, or purge vs invalidation. Curate asymmetric synonym rules offline and validate precision regressions before shipping."
+  },
+  {
+    "id": "incident-severity-matrix",
+    "title": "Incident Severity Levels (SEV1 to SEV4)",
+    "body": "Clear classification matrix defining response SLAs, paging escalation, customer communication requirements, and postmortem mandates for outages, partial degradations, and minor bugs."
+  },
+  {
+    "id": "api-pagination-performance",
+    "title": "Indexing Deep Pagination and Filter Queries",
+    "body": "Fix slow page-100 list API calls caused by large offsets and unsorted filters. Combine covering indexes, cursor tokens, and query timeout guards to keep p95 latency predictable."
+  },
+  {
+    "id": "zero-downtime-deploy-checklist",
+    "title": "Zero-Downtime Production Release Checklist",
+    "body": "Pre-flight checklist for rolling out backend changes: verify expand-and-contract migrations, confirm graceful SIGTERM draining, check canary alerts, enable rollback kill switches, and monitor error budgets."
+  },
+  {
+    "id": "webhook-delivery-metrics",
+    "title": "Webhook Delivery Latency and Failure Dashboards",
+    "body": "Track webhook HTTP status breakdowns, consumer retry queue depth, p95 delivery delay, and HMAC verification failure spikes per customer endpoint."
+  },
+  {
+    "id": "redis-persistence-rdb-aof",
+    "title": "Redis Persistence Trade-Offs: RDB vs AOF",
+    "body": "Balance recovery speed, durability, and fork memory overhead between RDB snapshots and append-only file logging. Disable persistence completely for pure ephemeral cache instances."
+  },
+  {
+    "id": "pg-wal-archiving-pitR",
+    "title": "Point-in-Time Recovery with WAL Archiving",
+    "body": "Configure continuous WAL shipping to encrypted object storage so accidental deletes can be rolled back to the exact second before corruption. Test full replay monthly."
+  },
+  {
+    "id": "jwt-revocation-strategies",
+    "title": "Revoking Compromised JWT Access Tokens",
+    "body": "Because stateless JWTs remain valid until expiry, shorten access token TTLs, keep a fast Redis denylist for revoked token IDs, and rotate signing keys during severe compromise incidents."
+  },
+  {
+    "id": "service-latency-debugging",
+    "title": "Debugging Sudden p95 API Latency Spikes",
+    "body": "Triage slow endpoints systematically using OpenTelemetry traces, upstream connection pool waits, database slow-query logs, GC pauses, and recent canary deployment diffs."
+  },
+  {
+    "id": "terraform-module-versioning",
+    "title": "Versioning Shared Terraform Infrastructure Modules",
+    "body": "Pin immutable semantic versions for reusable VPC, database, and Kubernetes modules. Test breaking module upgrades in staging before rolling out across production workspaces."
+  },
+  {
+    "id": "dns-outage-failover",
+    "title": "Multi-Region Traffic Failover via DNS Health Checks",
+    "body": "Automatically shift users away from an unhealthy cloud region using health-checked DNS records with short TTLs. Verify stateful database replication status before promoting standby traffic."
+  },
+  {
+    "id": "secret-store-sync",
+    "title": "Syncing Rotating Secrets into Kubernetes Pods",
+    "body": "Use external secrets operators to pull updated database passwords and API keys from Vault into cluster secrets. Trigger controlled rolling restarts when mounted secret files change."
+  },
+  {
+    "id": "rate-limit-client-backoff",
+    "title": "Handling HTTP 429 Responses in SDK Clients",
+    "body": "Respect Retry-After headers when rate-limited by upstream APIs. Add jittered exponential backoff and surface clear quota metrics instead of retrying in tight loops."
+  },
+  {
+    "id": "log-search-slow-queries",
+    "title": "Querying Slow Endpoint Logs Efficiently",
+    "body": "Filter structured logs by service, status code, and duration_ms inside narrow time windows. Export aggregate percentiles as metrics instead of running heavy historical log scans."
+  },
+  {
+    "id": "sso-certificate-expiry",
+    "title": "Rotating SAML Identity Provider Certificates",
+    "body": "Avoid sudden enterprise login outages by monitoring SAML IdP signing certificate expiration dates. Configure dual active certificates during rollover and verify test logins before removing the old cert."
   }
 ]

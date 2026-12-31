@@ -2,152 +2,2291 @@
   "schema_version": 1,
   "cutoff": 3,
   "systems": {
-    "baseline": {
+    "keyword_overlap": {
       "queries": {
         "db-failover": {
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 1
+        },
+        "token-rotation": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 0.8656565720663316,
+          "unjudged": 0
+        },
+        "redis-memory": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9224037382324788,
+          "unjudged": 0
+        },
+        "canary-rollback": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9224037382324788,
+          "unjudged": 0
+        },
+        "tls-renewal": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "webhook-lag": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9049495058460971,
+          "unjudged": 0
+        },
+        "backup-restore": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 0.8656565720663316,
+          "unjudged": 0
+        },
+        "rate-limit-headers": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.7895959410076381,
+          "unjudged": 1
+        },
+        "stale-reads-replica": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "db-bloat-wraparound": {
           "precision": 0.3333333333333333,
           "recall": 0.5,
           "rr": 1.0,
           "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "slow-sql-explain": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "db-conn-exhausted": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9224037382324788,
+          "unjudged": 1
+        },
+        "safe-schema-change": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.8124242481930318,
+          "unjudged": 1
+        },
+        "db-deadlock-timeout": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.7871546029909718,
+          "unjudged": 1
+        },
+        "secret-leaked-git": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.938506417451168,
+          "unjudged": 1
+        },
+        "customer-api-key-rotate": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.8124242481930318,
+          "unjudged": 1
+        },
+        "ssh-static-keys": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 1
+        },
+        "browser-cors-error": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "saml-login-outage": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "compromised-jwt-revoke": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "thundering-herd-cache": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "purge-edge-assets": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "python-rss-growth": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "pod-exit-137": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.7452525342261976,
+          "unjudged": 2
+        },
+        "pod-startup-loop": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9580414003446834,
+          "unjudged": 1
+        },
+        "deploy-dropped-requests": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "gateway-502-504": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 0.9037794402528602,
+          "unjudged": 0
+        },
+        "infra-manual-drift": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "kafka-backlog": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "poison-message-dlq": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "duplicate-payment-post": {
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "key-rotation-ambiguous": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "rr": 1.0,
+          "ndcg": 0.9225796957885676,
+          "unjudged": 0
+        },
+        "timeout-ambiguous": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "rr": 0.5,
+          "ndcg": 0.5188972012643011,
+          "unjudged": 1
+        },
+        "cache-ambiguous": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "rr": 1.0,
+          "ndcg": 0.6580725857971756,
+          "unjudged": 1
+        }
+      },
+      "mean": {
+        "precision": 0.6470588235294118,
+        "recall": 0.5544117647058824,
+        "rr": 0.9852941176470589,
+        "ndcg": 0.8862656878289935
+      }
+    },
+    "tfidf": {
+      "queries": {
+        "db-failover": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9224037382324788,
           "unjudged": 0
         },
         "token-rotation": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 0.8656565720663316,
+          "unjudged": 0
+        },
+        "redis-memory": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9224037382324788,
+          "unjudged": 1
+        },
+        "canary-rollback": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9224037382324788,
+          "unjudged": 1
+        },
+        "tls-renewal": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "webhook-lag": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "backup-restore": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "rate-limit-headers": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "stale-reads-replica": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "db-bloat-wraparound": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "slow-sql-explain": {
+          "precision": 0.3333333333333333,
+          "recall": 0.2,
+          "rr": 1.0,
+          "ndcg": 0.7452525342261976,
+          "unjudged": 2
+        },
+        "db-conn-exhausted": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 1
+        },
+        "safe-schema-change": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 0.9721212198129313,
+          "unjudged": 0
+        },
+        "db-deadlock-timeout": {
           "precision": 0.6666666666666666,
           "recall": 1.0,
           "rr": 1.0,
           "ndcg": 0.95583058934618,
+          "unjudged": 0
+        },
+        "secret-leaked-git": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.938506417451168,
           "unjudged": 1
         },
-        "redis-memory": {
+        "customer-api-key-rotate": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.8124242481930318,
+          "unjudged": 1
+        },
+        "ssh-static-keys": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 1
+        },
+        "browser-cors-error": {
           "precision": 0.3333333333333333,
           "recall": 0.5,
           "rr": 1.0,
           "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "saml-login-outage": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
           "unjudged": 1
         },
-        "canary-rollback": {
+        "compromised-jwt-revoke": {
           "precision": 0.6666666666666666,
-          "recall": 1.0,
+          "recall": 0.5,
           "rr": 1.0,
-          "ndcg": 0.9828422279067397,
+          "ndcg": 0.7984848580994974,
+          "unjudged": 1
+        },
+        "thundering-herd-cache": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "purge-edge-assets": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "python-rss-growth": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "pod-exit-137": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.7452525342261976,
+          "unjudged": 2
+        },
+        "pod-startup-loop": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9580414003446834,
+          "unjudged": 1
+        },
+        "deploy-dropped-requests": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "gateway-502-504": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 0.9037794402528602,
           "unjudged": 0
         },
-        "tls-renewal": {
+        "infra-manual-drift": {
           "precision": 0.6666666666666666,
           "recall": 1.0,
           "rr": 1.0,
           "ndcg": 1.0,
-          "unjudged": 0
-        },
-        "webhook-lag": {
-          "precision": 0.6666666666666666,
-          "recall": 1.0,
-          "rr": 1.0,
-          "ndcg": 0.9828422279067397,
-          "unjudged": 0
-        },
-        "backup-restore": {
-          "precision": 0.6666666666666666,
-          "recall": 1.0,
-          "rr": 1.0,
-          "ndcg": 1.0,
           "unjudged": 1
         },
-        "rate-limit-headers": {
-          "precision": 0.6666666666666666,
-          "recall": 1.0,
+        "kafka-backlog": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
           "rr": 1.0,
-          "ndcg": 0.9828422279067397,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "poison-message-dlq": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 1.0,
           "unjudged": 0
+        },
+        "duplicate-payment-post": {
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "key-rotation-ambiguous": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "rr": 1.0,
+          "ndcg": 0.9225796957885676,
+          "unjudged": 0
+        },
+        "timeout-ambiguous": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "rr": 1.0,
+          "ndcg": 0.7136205775898136,
+          "unjudged": 1
+        },
+        "cache-ambiguous": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "rr": 1.0,
+          "ndcg": 0.5741883268371216,
+          "unjudged": 1
         }
       },
       "mean": {
-        "precision": 0.5833333333333333,
-        "recall": 0.875,
+        "precision": 0.6568627450980392,
+        "recall": 0.5769607843137255,
         "rr": 1.0,
-        "ndcg": 0.9673745123115391
+        "ndcg": 0.8995655617160505
       }
     },
-    "candidate": {
+    "bm25": {
       "queries": {
         "db-failover": {
           "precision": 0.3333333333333333,
-          "recall": 0.5,
+          "recall": 0.25,
           "rr": 1.0,
-          "ndcg": 0.9173194127129571,
-          "unjudged": 0
+          "ndcg": 0.8609101556836468,
+          "unjudged": 1
         },
         "token-rotation": {
-          "precision": 0.6666666666666666,
-          "recall": 1.0,
+          "precision": 1.0,
+          "recall": 0.75,
           "rr": 1.0,
-          "ndcg": 1.0,
-          "unjudged": 1
+          "ndcg": 0.8656565720663316,
+          "unjudged": 0
         },
         "redis-memory": {
-          "precision": 0.3333333333333333,
-          "recall": 0.5,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
           "rr": 1.0,
-          "ndcg": 0.9173194127129571,
-          "unjudged": 1
+          "ndcg": 0.938506417451168,
+          "unjudged": 0
         },
         "canary-rollback": {
           "precision": 0.6666666666666666,
-          "recall": 1.0,
+          "recall": 0.6666666666666666,
           "rr": 1.0,
-          "ndcg": 1.0,
-          "unjudged": 0
+          "ndcg": 0.938506417451168,
+          "unjudged": 1
         },
         "tls-renewal": {
-          "precision": 0.6666666666666666,
-          "recall": 1.0,
+          "precision": 1.0,
+          "recall": 0.75,
           "rr": 1.0,
           "ndcg": 1.0,
           "unjudged": 0
         },
         "webhook-lag": {
           "precision": 0.6666666666666666,
-          "recall": 1.0,
+          "recall": 0.5,
           "rr": 1.0,
-          "ndcg": 0.9828422279067397,
+          "ndcg": 0.9467676761267002,
           "unjudged": 0
         },
         "backup-restore": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "rate-limit-headers": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "stale-reads-replica": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "db-bloat-wraparound": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "slow-sql-explain": {
+          "precision": 0.6666666666666666,
+          "recall": 0.4,
+          "rr": 1.0,
+          "ndcg": 0.7984848580994974,
+          "unjudged": 1
+        },
+        "db-conn-exhausted": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 1
+        },
+        "safe-schema-change": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 0.9721212198129313,
+          "unjudged": 0
+        },
+        "db-deadlock-timeout": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.95583058934618,
+          "unjudged": 0
+        },
+        "secret-leaked-git": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.938506417451168,
+          "unjudged": 1
+        },
+        "customer-api-key-rotate": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.8124242481930318,
+          "unjudged": 1
+        },
+        "ssh-static-keys": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 1
+        },
+        "browser-cors-error": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 1
+        },
+        "saml-login-outage": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "compromised-jwt-revoke": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "thundering-herd-cache": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "purge-edge-assets": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "python-rss-growth": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "pod-exit-137": {
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "rr": 1.0,
+          "ndcg": 0.7452525342261976,
+          "unjudged": 2
+        },
+        "pod-startup-loop": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "rr": 1.0,
+          "ndcg": 0.9580414003446834,
+          "unjudged": 1
+        },
+        "deploy-dropped-requests": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9467676761267002,
+          "unjudged": 1
+        },
+        "gateway-502-504": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "infra-manual-drift": {
           "precision": 0.6666666666666666,
           "recall": 1.0,
           "rr": 1.0,
           "ndcg": 1.0,
           "unjudged": 1
         },
-        "rate-limit-headers": {
-          "precision": 0.6666666666666666,
-          "recall": 1.0,
+        "kafka-backlog": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 2
+        },
+        "poison-message-dlq": {
+          "precision": 1.0,
+          "recall": 0.75,
           "rr": 1.0,
           "ndcg": 1.0,
           "unjudged": 0
+        },
+        "duplicate-payment-post": {
+          "precision": 0.3333333333333333,
+          "recall": 0.25,
+          "rr": 1.0,
+          "ndcg": 0.8609101556836468,
+          "unjudged": 2
+        },
+        "key-rotation-ambiguous": {
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "timeout-ambiguous": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "rr": 1.0,
+          "ndcg": 0.47078692139073114,
+          "unjudged": 1
+        },
+        "cache-ambiguous": {
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "rr": 1.0,
+          "ndcg": 0.688482449852666,
+          "unjudged": 1
         }
       },
       "mean": {
-        "precision": 0.5833333333333333,
-        "recall": 0.875,
+        "precision": 0.6666666666666666,
+        "recall": 0.5901960784313726,
         "rr": 1.0,
-        "ndcg": 0.9771851316665817
+        "ndcg": 0.9078847106501055
       }
+    }
+  },
+  "comparisons": {
+    "tfidf_vs_keyword_overlap": {
+      "baseline": "keyword_overlap",
+      "candidate": "tfidf",
+      "regressions": 4,
+      "improvements": 8,
+      "unchanged": 22,
+      "deltas": [
+        {
+          "query": "slow-sql-explain",
+          "delta_ndcg": -0.25474746577380236,
+          "before": [
+            "pg-index-tuning",
+            "api-pagination-performance",
+            "db-query-timeout-guide"
+          ],
+          "after": [
+            "pg-index-tuning",
+            "search-index-alias-swap",
+            "service-latency-debugging"
+          ]
+        },
+        {
+          "query": "compromised-jwt-revoke",
+          "delta_ndcg": -0.14828281802720278,
+          "before": [
+            "jwt-revocation-strategies",
+            "jwt-rotation-guide",
+            "pg-password-rotation"
+          ],
+          "after": [
+            "jwt-revocation-strategies",
+            "pg-password-rotation",
+            "secret-leak-response"
+          ]
+        },
+        {
+          "query": "cache-ambiguous",
+          "delta_ndcg": -0.08388425896005403,
+          "before": [
+            "cdn-cache-invalidation",
+            "jwt-rotation-guide",
+            "read-through-cache-pattern"
+          ],
+          "after": [
+            "read-through-cache-pattern",
+            "cdn-cache-invalidation",
+            "jwt-rotation-guide"
+          ]
+        },
+        {
+          "query": "db-conn-exhausted",
+          "delta_ndcg": -0.06149358254883197,
+          "before": [
+            "pg-connection-pooling",
+            "browser-http-caching",
+            "connection-keepalive-tuning"
+          ],
+          "after": [
+            "pg-connection-pooling",
+            "pg-failover-runbook",
+            "oauth-token-troubleshooting"
+          ]
+        },
+        {
+          "query": "browser-cors-error",
+          "delta_ndcg": 0.0,
+          "before": [
+            "cors-configuration-guide",
+            "cdn-cache-invalidation",
+            "annual-platform-roadmap"
+          ],
+          "after": [
+            "cors-configuration-guide",
+            "cdn-cache-invalidation",
+            "api-key-lifecycle"
+          ]
+        },
+        {
+          "query": "canary-rollback",
+          "delta_ndcg": 0.0,
+          "before": [
+            "canary-rollback-sop",
+            "pg-overview-notes",
+            "release-changelog-q3"
+          ],
+          "after": [
+            "canary-rollback-sop",
+            "zero-downtime-deploy-checklist",
+            "release-changelog-q3"
+          ]
+        },
+        {
+          "query": "customer-api-key-rotate",
+          "delta_ndcg": 0.0,
+          "before": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "kms-envelope-encryption"
+          ],
+          "after": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "kms-envelope-encryption"
+          ]
+        },
+        {
+          "query": "db-bloat-wraparound",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-vacuum-bloat",
+            "cursor-pagination-api",
+            "api-pagination-performance"
+          ],
+          "after": [
+            "pg-vacuum-bloat",
+            "cursor-pagination-api",
+            "queue-poison-message-alert"
+          ]
+        },
+        {
+          "query": "deploy-dropped-requests",
+          "delta_ndcg": 0.0,
+          "before": [
+            "graceful-shutdown-sigterm",
+            "zero-downtime-deploy-checklist",
+            "api-gateway-throttling"
+          ],
+          "after": [
+            "graceful-shutdown-sigterm",
+            "zero-downtime-deploy-checklist",
+            "pg-zero-downtime-migration"
+          ]
+        },
+        {
+          "query": "duplicate-payment-post",
+          "delta_ndcg": 0.0,
+          "before": [
+            "idempotency-keys-api",
+            "grpc-deadline-propagation",
+            "tail-latency-hedging"
+          ],
+          "after": [
+            "idempotency-keys-api",
+            "grpc-deadline-propagation",
+            "tail-latency-hedging"
+          ]
+        },
+        {
+          "query": "gateway-502-504",
+          "delta_ndcg": 0.0,
+          "before": [
+            "ingress-502-504-guide",
+            "connection-keepalive-tuning",
+            "http-timeout-retries"
+          ],
+          "after": [
+            "ingress-502-504-guide",
+            "connection-keepalive-tuning",
+            "http-timeout-retries"
+          ]
+        },
+        {
+          "query": "kafka-backlog",
+          "delta_ndcg": 0.0,
+          "before": [
+            "kafka-consumer-lag",
+            "pg-partitioning-strategy",
+            "async-io-event-loop"
+          ],
+          "after": [
+            "kafka-consumer-lag",
+            "pg-partitioning-strategy",
+            "nosql-hot-partition"
+          ]
+        },
+        {
+          "query": "key-rotation-ambiguous",
+          "delta_ndcg": 0.0,
+          "before": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "security-key-inventory"
+          ],
+          "after": [
+            "jwt-rotation-guide",
+            "api-key-lifecycle",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "pod-exit-137",
+          "delta_ndcg": 0.0,
+          "before": [
+            "k8s-oomkilled-debugging",
+            "k8s-hpa-autoscaling",
+            "mfa-recovery-flow"
+          ],
+          "after": [
+            "k8s-oomkilled-debugging",
+            "mfa-recovery-flow",
+            "k8s-hpa-autoscaling"
+          ]
+        },
+        {
+          "query": "pod-startup-loop",
+          "delta_ndcg": 0.0,
+          "before": [
+            "k8s-crashloopbackoff",
+            "k8s-probes-guide",
+            "circuit-breaker-pattern"
+          ],
+          "after": [
+            "k8s-probes-guide",
+            "k8s-crashloopbackoff",
+            "circuit-breaker-pattern"
+          ]
+        },
+        {
+          "query": "poison-message-dlq",
+          "delta_ndcg": 0.0,
+          "before": [
+            "rabbitmq-dlq-reprocessing",
+            "queue-poison-message-alert",
+            "webhook-retry-backoff"
+          ],
+          "after": [
+            "rabbitmq-dlq-reprocessing",
+            "queue-poison-message-alert",
+            "webhook-retry-backoff"
+          ]
+        },
+        {
+          "query": "purge-edge-assets",
+          "delta_ndcg": 0.0,
+          "before": [
+            "cdn-cache-invalidation",
+            "compression-gzip-brotli",
+            "api-auth-key-deprecation"
+          ],
+          "after": [
+            "cdn-cache-invalidation",
+            "compression-gzip-brotli",
+            "api-auth-key-deprecation"
+          ]
+        },
+        {
+          "query": "python-rss-growth",
+          "delta_ndcg": 0.0,
+          "before": [
+            "python-memory-leak-debug",
+            "k8s-oomkilled-debugging",
+            "api-gateway-throttling"
+          ],
+          "after": [
+            "python-memory-leak-debug",
+            "k8s-oomkilled-debugging",
+            "python-virtualenv-setup"
+          ]
+        },
+        {
+          "query": "redis-memory",
+          "delta_ndcg": 0.0,
+          "before": [
+            "redis-eviction-tuning",
+            "pg-overview-notes",
+            "redis-persistence-rdb-aof"
+          ],
+          "after": [
+            "redis-eviction-tuning",
+            "read-through-cache-pattern",
+            "redis-persistence-rdb-aof"
+          ]
+        },
+        {
+          "query": "saml-login-outage",
+          "delta_ndcg": 0.0,
+          "before": [
+            "sso-certificate-expiry",
+            "sso-saml-onboarding",
+            "ssh-key-management"
+          ],
+          "after": [
+            "sso-certificate-expiry",
+            "sso-saml-onboarding",
+            "ssh-key-management"
+          ]
+        },
+        {
+          "query": "secret-leaked-git",
+          "delta_ndcg": 0.0,
+          "before": [
+            "secret-leak-response",
+            "jwt-revocation-strategies",
+            "outbox-event-publishing"
+          ],
+          "after": [
+            "secret-leak-response",
+            "jwt-revocation-strategies",
+            "pg-password-rotation"
+          ]
+        },
+        {
+          "query": "ssh-static-keys",
+          "delta_ndcg": 0.0,
+          "before": [
+            "ssh-key-management",
+            "api-auth-key-deprecation",
+            "security-key-inventory"
+          ],
+          "after": [
+            "ssh-key-management",
+            "api-auth-key-deprecation",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "stale-reads-replica",
+          "delta_ndcg": 0.0,
+          "before": [
+            "db-read-replica-routing",
+            "pg-streaming-replication-lag",
+            "pg-failover-runbook"
+          ],
+          "after": [
+            "db-read-replica-routing",
+            "pg-streaming-replication-lag",
+            "pg-failover-runbook"
+          ]
+        },
+        {
+          "query": "thundering-herd-cache",
+          "delta_ndcg": 0.0,
+          "before": [
+            "cache-stampede-mitigation",
+            "api-key-lifecycle",
+            "cdn-cache-invalidation"
+          ],
+          "after": [
+            "cache-stampede-mitigation",
+            "jwt-rotation-guide",
+            "redis-cluster-sharding"
+          ]
+        },
+        {
+          "query": "tls-renewal",
+          "delta_ndcg": 0.0,
+          "before": [
+            "tls-cert-renewal",
+            "security-key-inventory",
+            "incident-oncall-handover"
+          ],
+          "after": [
+            "tls-cert-renewal",
+            "security-key-inventory",
+            "incident-oncall-handover"
+          ]
+        },
+        {
+          "query": "token-rotation",
+          "delta_ndcg": 0.0,
+          "before": [
+            "jwt-rotation-guide",
+            "jwt-revocation-strategies",
+            "security-key-inventory"
+          ],
+          "after": [
+            "jwt-rotation-guide",
+            "security-key-inventory",
+            "jwt-revocation-strategies"
+          ]
+        },
+        {
+          "query": "webhook-lag",
+          "delta_ndcg": 0.041818170280603084,
+          "before": [
+            "webhook-retry-backoff",
+            "pg-overview-notes",
+            "webhook-delivery-metrics"
+          ],
+          "after": [
+            "webhook-retry-backoff",
+            "webhook-delivery-metrics",
+            "http-timeout-retries"
+          ]
+        },
+        {
+          "query": "db-failover",
+          "delta_ndcg": 0.06149358254883197,
+          "before": [
+            "pg-failover-runbook",
+            "pg-overview-notes",
+            "chaos-fault-injection"
+          ],
+          "after": [
+            "pg-failover-runbook",
+            "pg-overview-notes",
+            "db-read-replica-routing"
+          ]
+        },
+        {
+          "query": "infra-manual-drift",
+          "delta_ndcg": 0.08268058728704286,
+          "before": [
+            "terraform-state-drift",
+            "cloud-cost-rightsizing",
+            "csrf-protection-cookies"
+          ],
+          "after": [
+            "terraform-state-drift",
+            "terraform-module-versioning",
+            "cloud-cost-rightsizing"
+          ]
+        },
+        {
+          "query": "backup-restore",
+          "delta_ndcg": 0.13434342793366838,
+          "before": [
+            "pg-backup-restore",
+            "disaster-recovery-rto-rpo",
+            "pg-failover-runbook"
+          ],
+          "after": [
+            "pg-backup-restore",
+            "pg-wal-archiving-pitR",
+            "disaster-recovery-rto-rpo"
+          ]
+        },
+        {
+          "query": "rate-limit-headers",
+          "delta_ndcg": 0.15717173511906213,
+          "before": [
+            "rate-limit-client-backoff",
+            "rate-limit-policy",
+            "rabbitmq-dlq-reprocessing"
+          ],
+          "after": [
+            "rate-limit-policy",
+            "rate-limit-client-backoff",
+            "http-timeout-retries"
+          ]
+        },
+        {
+          "query": "safe-schema-change",
+          "delta_ndcg": 0.15969697161989949,
+          "before": [
+            "pg-zero-downtime-migration",
+            "search-index-alias-swap",
+            "jwt-rotation-guide"
+          ],
+          "after": [
+            "pg-zero-downtime-migration",
+            "search-index-alias-swap",
+            "zero-downtime-deploy-checklist"
+          ]
+        },
+        {
+          "query": "db-deadlock-timeout",
+          "delta_ndcg": 0.1686759863552082,
+          "before": [
+            "pg-lock-contention",
+            "sqlite-wal-concurrency",
+            "api-pagination-performance"
+          ],
+          "after": [
+            "pg-lock-contention",
+            "sqlite-wal-concurrency",
+            "db-query-timeout-guide"
+          ]
+        },
+        {
+          "query": "timeout-ambiguous",
+          "delta_ndcg": 0.1947233763255125,
+          "before": [
+            "api-pagination-performance",
+            "db-query-timeout-guide",
+            "http-timeout-retries"
+          ],
+          "after": [
+            "db-query-timeout-guide",
+            "http-timeout-retries",
+            "tail-latency-hedging"
+          ]
+        }
+      ]
+    },
+    "bm25_vs_keyword_overlap": {
+      "baseline": "keyword_overlap",
+      "candidate": "bm25",
+      "regressions": 3,
+      "improvements": 12,
+      "unchanged": 19,
+      "deltas": [
+        {
+          "query": "slow-sql-explain",
+          "delta_ndcg": -0.20151514190050257,
+          "before": [
+            "pg-index-tuning",
+            "api-pagination-performance",
+            "db-query-timeout-guide"
+          ],
+          "after": [
+            "pg-index-tuning",
+            "search-index-alias-swap",
+            "db-query-timeout-guide"
+          ]
+        },
+        {
+          "query": "db-conn-exhausted",
+          "delta_ndcg": -0.06149358254883197,
+          "before": [
+            "pg-connection-pooling",
+            "browser-http-caching",
+            "connection-keepalive-tuning"
+          ],
+          "after": [
+            "pg-connection-pooling",
+            "mtls-service-mesh",
+            "pg-failover-runbook"
+          ]
+        },
+        {
+          "query": "timeout-ambiguous",
+          "delta_ndcg": -0.04811027987356992,
+          "before": [
+            "api-pagination-performance",
+            "db-query-timeout-guide",
+            "http-timeout-retries"
+          ],
+          "after": [
+            "db-query-timeout-guide",
+            "load-balancer-timeouts",
+            "webhook-retry-backoff"
+          ]
+        },
+        {
+          "query": "compromised-jwt-revoke",
+          "delta_ndcg": 0.0,
+          "before": [
+            "jwt-revocation-strategies",
+            "jwt-rotation-guide",
+            "pg-password-rotation"
+          ],
+          "after": [
+            "jwt-revocation-strategies",
+            "jwt-rotation-guide",
+            "pg-password-rotation"
+          ]
+        },
+        {
+          "query": "customer-api-key-rotate",
+          "delta_ndcg": 0.0,
+          "before": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "kms-envelope-encryption"
+          ],
+          "after": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "kms-envelope-encryption"
+          ]
+        },
+        {
+          "query": "db-bloat-wraparound",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-vacuum-bloat",
+            "cursor-pagination-api",
+            "api-pagination-performance"
+          ],
+          "after": [
+            "pg-vacuum-bloat",
+            "cursor-pagination-api",
+            "queue-poison-message-alert"
+          ]
+        },
+        {
+          "query": "db-failover",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-failover-runbook",
+            "pg-overview-notes",
+            "chaos-fault-injection"
+          ],
+          "after": [
+            "pg-failover-runbook",
+            "pg-overview-notes",
+            "pg-streaming-replication-lag"
+          ]
+        },
+        {
+          "query": "deploy-dropped-requests",
+          "delta_ndcg": 0.0,
+          "before": [
+            "graceful-shutdown-sigterm",
+            "zero-downtime-deploy-checklist",
+            "api-gateway-throttling"
+          ],
+          "after": [
+            "graceful-shutdown-sigterm",
+            "zero-downtime-deploy-checklist",
+            "pg-zero-downtime-migration"
+          ]
+        },
+        {
+          "query": "duplicate-payment-post",
+          "delta_ndcg": 0.0,
+          "before": [
+            "idempotency-keys-api",
+            "grpc-deadline-propagation",
+            "tail-latency-hedging"
+          ],
+          "after": [
+            "idempotency-keys-api",
+            "grpc-deadline-propagation",
+            "tail-latency-hedging"
+          ]
+        },
+        {
+          "query": "kafka-backlog",
+          "delta_ndcg": 0.0,
+          "before": [
+            "kafka-consumer-lag",
+            "pg-partitioning-strategy",
+            "async-io-event-loop"
+          ],
+          "after": [
+            "kafka-consumer-lag",
+            "pg-partitioning-strategy",
+            "nosql-hot-partition"
+          ]
+        },
+        {
+          "query": "pod-exit-137",
+          "delta_ndcg": 0.0,
+          "before": [
+            "k8s-oomkilled-debugging",
+            "k8s-hpa-autoscaling",
+            "mfa-recovery-flow"
+          ],
+          "after": [
+            "k8s-oomkilled-debugging",
+            "mfa-recovery-flow",
+            "k8s-hpa-autoscaling"
+          ]
+        },
+        {
+          "query": "pod-startup-loop",
+          "delta_ndcg": 0.0,
+          "before": [
+            "k8s-crashloopbackoff",
+            "k8s-probes-guide",
+            "circuit-breaker-pattern"
+          ],
+          "after": [
+            "k8s-probes-guide",
+            "k8s-crashloopbackoff",
+            "circuit-breaker-pattern"
+          ]
+        },
+        {
+          "query": "poison-message-dlq",
+          "delta_ndcg": 0.0,
+          "before": [
+            "rabbitmq-dlq-reprocessing",
+            "queue-poison-message-alert",
+            "webhook-retry-backoff"
+          ],
+          "after": [
+            "rabbitmq-dlq-reprocessing",
+            "queue-poison-message-alert",
+            "webhook-retry-backoff"
+          ]
+        },
+        {
+          "query": "purge-edge-assets",
+          "delta_ndcg": 0.0,
+          "before": [
+            "cdn-cache-invalidation",
+            "compression-gzip-brotli",
+            "api-auth-key-deprecation"
+          ],
+          "after": [
+            "cdn-cache-invalidation",
+            "compression-gzip-brotli",
+            "api-auth-key-deprecation"
+          ]
+        },
+        {
+          "query": "python-rss-growth",
+          "delta_ndcg": 0.0,
+          "before": [
+            "python-memory-leak-debug",
+            "k8s-oomkilled-debugging",
+            "api-gateway-throttling"
+          ],
+          "after": [
+            "python-memory-leak-debug",
+            "k8s-oomkilled-debugging",
+            "queue-poison-message-alert"
+          ]
+        },
+        {
+          "query": "saml-login-outage",
+          "delta_ndcg": 0.0,
+          "before": [
+            "sso-certificate-expiry",
+            "sso-saml-onboarding",
+            "ssh-key-management"
+          ],
+          "after": [
+            "sso-certificate-expiry",
+            "sso-saml-onboarding",
+            "ssh-key-management"
+          ]
+        },
+        {
+          "query": "secret-leaked-git",
+          "delta_ndcg": 0.0,
+          "before": [
+            "secret-leak-response",
+            "jwt-revocation-strategies",
+            "outbox-event-publishing"
+          ],
+          "after": [
+            "secret-leak-response",
+            "jwt-revocation-strategies",
+            "outbox-event-publishing"
+          ]
+        },
+        {
+          "query": "ssh-static-keys",
+          "delta_ndcg": 0.0,
+          "before": [
+            "ssh-key-management",
+            "api-auth-key-deprecation",
+            "security-key-inventory"
+          ],
+          "after": [
+            "ssh-key-management",
+            "api-auth-key-deprecation",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "stale-reads-replica",
+          "delta_ndcg": 0.0,
+          "before": [
+            "db-read-replica-routing",
+            "pg-streaming-replication-lag",
+            "pg-failover-runbook"
+          ],
+          "after": [
+            "db-read-replica-routing",
+            "pg-streaming-replication-lag",
+            "pg-failover-runbook"
+          ]
+        },
+        {
+          "query": "thundering-herd-cache",
+          "delta_ndcg": 0.0,
+          "before": [
+            "cache-stampede-mitigation",
+            "api-key-lifecycle",
+            "cdn-cache-invalidation"
+          ],
+          "after": [
+            "cache-stampede-mitigation",
+            "jwt-rotation-guide",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "tls-renewal",
+          "delta_ndcg": 0.0,
+          "before": [
+            "tls-cert-renewal",
+            "security-key-inventory",
+            "incident-oncall-handover"
+          ],
+          "after": [
+            "tls-cert-renewal",
+            "security-key-inventory",
+            "incident-oncall-handover"
+          ]
+        },
+        {
+          "query": "token-rotation",
+          "delta_ndcg": 0.0,
+          "before": [
+            "jwt-rotation-guide",
+            "jwt-revocation-strategies",
+            "security-key-inventory"
+          ],
+          "after": [
+            "jwt-rotation-guide",
+            "jwt-revocation-strategies",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "canary-rollback",
+          "delta_ndcg": 0.016102679218689242,
+          "before": [
+            "canary-rollback-sop",
+            "pg-overview-notes",
+            "release-changelog-q3"
+          ],
+          "after": [
+            "canary-rollback-sop",
+            "release-changelog-q3",
+            "zero-downtime-deploy-checklist"
+          ]
+        },
+        {
+          "query": "redis-memory",
+          "delta_ndcg": 0.016102679218689242,
+          "before": [
+            "redis-eviction-tuning",
+            "pg-overview-notes",
+            "redis-persistence-rdb-aof"
+          ],
+          "after": [
+            "redis-eviction-tuning",
+            "redis-persistence-rdb-aof",
+            "pg-overview-notes"
+          ]
+        },
+        {
+          "query": "cache-ambiguous",
+          "delta_ndcg": 0.0304098640554904,
+          "before": [
+            "cdn-cache-invalidation",
+            "jwt-rotation-guide",
+            "read-through-cache-pattern"
+          ],
+          "after": [
+            "cdn-cache-invalidation",
+            "read-through-cache-pattern",
+            "jwt-rotation-guide"
+          ]
+        },
+        {
+          "query": "webhook-lag",
+          "delta_ndcg": 0.041818170280603084,
+          "before": [
+            "webhook-retry-backoff",
+            "pg-overview-notes",
+            "webhook-delivery-metrics"
+          ],
+          "after": [
+            "webhook-retry-backoff",
+            "webhook-delivery-metrics",
+            "pg-overview-notes"
+          ]
+        },
+        {
+          "query": "browser-cors-error",
+          "delta_ndcg": 0.06552281519378256,
+          "before": [
+            "cors-configuration-guide",
+            "cdn-cache-invalidation",
+            "annual-platform-roadmap"
+          ],
+          "after": [
+            "cors-configuration-guide",
+            "cdn-cache-invalidation",
+            "csrf-protection-cookies"
+          ]
+        },
+        {
+          "query": "key-rotation-ambiguous",
+          "delta_ndcg": 0.07742030421143242,
+          "before": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "security-key-inventory"
+          ],
+          "after": [
+            "jwt-rotation-guide",
+            "api-key-lifecycle",
+            "ssh-key-management"
+          ]
+        },
+        {
+          "query": "infra-manual-drift",
+          "delta_ndcg": 0.08268058728704286,
+          "before": [
+            "terraform-state-drift",
+            "cloud-cost-rightsizing",
+            "csrf-protection-cookies"
+          ],
+          "after": [
+            "terraform-state-drift",
+            "terraform-module-versioning",
+            "status-page-comms"
+          ]
+        },
+        {
+          "query": "gateway-502-504",
+          "delta_ndcg": 0.09622055974713983,
+          "before": [
+            "ingress-502-504-guide",
+            "connection-keepalive-tuning",
+            "http-timeout-retries"
+          ],
+          "after": [
+            "ingress-502-504-guide",
+            "connection-keepalive-tuning",
+            "load-balancer-timeouts"
+          ]
+        },
+        {
+          "query": "backup-restore",
+          "delta_ndcg": 0.13434342793366838,
+          "before": [
+            "pg-backup-restore",
+            "disaster-recovery-rto-rpo",
+            "pg-failover-runbook"
+          ],
+          "after": [
+            "pg-backup-restore",
+            "pg-wal-archiving-pitR",
+            "disaster-recovery-rto-rpo"
+          ]
+        },
+        {
+          "query": "rate-limit-headers",
+          "delta_ndcg": 0.15717173511906213,
+          "before": [
+            "rate-limit-client-backoff",
+            "rate-limit-policy",
+            "rabbitmq-dlq-reprocessing"
+          ],
+          "after": [
+            "rate-limit-policy",
+            "rate-limit-client-backoff",
+            "mfa-recovery-flow"
+          ]
+        },
+        {
+          "query": "safe-schema-change",
+          "delta_ndcg": 0.15969697161989949,
+          "before": [
+            "pg-zero-downtime-migration",
+            "search-index-alias-swap",
+            "jwt-rotation-guide"
+          ],
+          "after": [
+            "pg-zero-downtime-migration",
+            "search-index-alias-swap",
+            "zero-downtime-deploy-checklist"
+          ]
+        },
+        {
+          "query": "db-deadlock-timeout",
+          "delta_ndcg": 0.1686759863552082,
+          "before": [
+            "pg-lock-contention",
+            "sqlite-wal-concurrency",
+            "api-pagination-performance"
+          ],
+          "after": [
+            "pg-lock-contention",
+            "sqlite-wal-concurrency",
+            "db-query-timeout-guide"
+          ]
+        }
+      ]
+    },
+    "bm25_vs_tfidf": {
+      "baseline": "tfidf",
+      "candidate": "bm25",
+      "regressions": 2,
+      "improvements": 8,
+      "unchanged": 24,
+      "deltas": [
+        {
+          "query": "timeout-ambiguous",
+          "delta_ndcg": -0.24283365619908243,
+          "before": [
+            "db-query-timeout-guide",
+            "http-timeout-retries",
+            "tail-latency-hedging"
+          ],
+          "after": [
+            "db-query-timeout-guide",
+            "load-balancer-timeouts",
+            "webhook-retry-backoff"
+          ]
+        },
+        {
+          "query": "db-failover",
+          "delta_ndcg": -0.06149358254883197,
+          "before": [
+            "pg-failover-runbook",
+            "pg-overview-notes",
+            "db-read-replica-routing"
+          ],
+          "after": [
+            "pg-failover-runbook",
+            "pg-overview-notes",
+            "pg-streaming-replication-lag"
+          ]
+        },
+        {
+          "query": "backup-restore",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-backup-restore",
+            "pg-wal-archiving-pitR",
+            "disaster-recovery-rto-rpo"
+          ],
+          "after": [
+            "pg-backup-restore",
+            "pg-wal-archiving-pitR",
+            "disaster-recovery-rto-rpo"
+          ]
+        },
+        {
+          "query": "customer-api-key-rotate",
+          "delta_ndcg": 0.0,
+          "before": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "kms-envelope-encryption"
+          ],
+          "after": [
+            "api-key-lifecycle",
+            "jwt-rotation-guide",
+            "kms-envelope-encryption"
+          ]
+        },
+        {
+          "query": "db-bloat-wraparound",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-vacuum-bloat",
+            "cursor-pagination-api",
+            "queue-poison-message-alert"
+          ],
+          "after": [
+            "pg-vacuum-bloat",
+            "cursor-pagination-api",
+            "queue-poison-message-alert"
+          ]
+        },
+        {
+          "query": "db-conn-exhausted",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-connection-pooling",
+            "pg-failover-runbook",
+            "oauth-token-troubleshooting"
+          ],
+          "after": [
+            "pg-connection-pooling",
+            "mtls-service-mesh",
+            "pg-failover-runbook"
+          ]
+        },
+        {
+          "query": "db-deadlock-timeout",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-lock-contention",
+            "sqlite-wal-concurrency",
+            "db-query-timeout-guide"
+          ],
+          "after": [
+            "pg-lock-contention",
+            "sqlite-wal-concurrency",
+            "db-query-timeout-guide"
+          ]
+        },
+        {
+          "query": "deploy-dropped-requests",
+          "delta_ndcg": 0.0,
+          "before": [
+            "graceful-shutdown-sigterm",
+            "zero-downtime-deploy-checklist",
+            "pg-zero-downtime-migration"
+          ],
+          "after": [
+            "graceful-shutdown-sigterm",
+            "zero-downtime-deploy-checklist",
+            "pg-zero-downtime-migration"
+          ]
+        },
+        {
+          "query": "duplicate-payment-post",
+          "delta_ndcg": 0.0,
+          "before": [
+            "idempotency-keys-api",
+            "grpc-deadline-propagation",
+            "tail-latency-hedging"
+          ],
+          "after": [
+            "idempotency-keys-api",
+            "grpc-deadline-propagation",
+            "tail-latency-hedging"
+          ]
+        },
+        {
+          "query": "infra-manual-drift",
+          "delta_ndcg": 0.0,
+          "before": [
+            "terraform-state-drift",
+            "terraform-module-versioning",
+            "cloud-cost-rightsizing"
+          ],
+          "after": [
+            "terraform-state-drift",
+            "terraform-module-versioning",
+            "status-page-comms"
+          ]
+        },
+        {
+          "query": "kafka-backlog",
+          "delta_ndcg": 0.0,
+          "before": [
+            "kafka-consumer-lag",
+            "pg-partitioning-strategy",
+            "nosql-hot-partition"
+          ],
+          "after": [
+            "kafka-consumer-lag",
+            "pg-partitioning-strategy",
+            "nosql-hot-partition"
+          ]
+        },
+        {
+          "query": "pod-exit-137",
+          "delta_ndcg": 0.0,
+          "before": [
+            "k8s-oomkilled-debugging",
+            "mfa-recovery-flow",
+            "k8s-hpa-autoscaling"
+          ],
+          "after": [
+            "k8s-oomkilled-debugging",
+            "mfa-recovery-flow",
+            "k8s-hpa-autoscaling"
+          ]
+        },
+        {
+          "query": "pod-startup-loop",
+          "delta_ndcg": 0.0,
+          "before": [
+            "k8s-probes-guide",
+            "k8s-crashloopbackoff",
+            "circuit-breaker-pattern"
+          ],
+          "after": [
+            "k8s-probes-guide",
+            "k8s-crashloopbackoff",
+            "circuit-breaker-pattern"
+          ]
+        },
+        {
+          "query": "poison-message-dlq",
+          "delta_ndcg": 0.0,
+          "before": [
+            "rabbitmq-dlq-reprocessing",
+            "queue-poison-message-alert",
+            "webhook-retry-backoff"
+          ],
+          "after": [
+            "rabbitmq-dlq-reprocessing",
+            "queue-poison-message-alert",
+            "webhook-retry-backoff"
+          ]
+        },
+        {
+          "query": "purge-edge-assets",
+          "delta_ndcg": 0.0,
+          "before": [
+            "cdn-cache-invalidation",
+            "compression-gzip-brotli",
+            "api-auth-key-deprecation"
+          ],
+          "after": [
+            "cdn-cache-invalidation",
+            "compression-gzip-brotli",
+            "api-auth-key-deprecation"
+          ]
+        },
+        {
+          "query": "python-rss-growth",
+          "delta_ndcg": 0.0,
+          "before": [
+            "python-memory-leak-debug",
+            "k8s-oomkilled-debugging",
+            "python-virtualenv-setup"
+          ],
+          "after": [
+            "python-memory-leak-debug",
+            "k8s-oomkilled-debugging",
+            "queue-poison-message-alert"
+          ]
+        },
+        {
+          "query": "rate-limit-headers",
+          "delta_ndcg": 0.0,
+          "before": [
+            "rate-limit-policy",
+            "rate-limit-client-backoff",
+            "http-timeout-retries"
+          ],
+          "after": [
+            "rate-limit-policy",
+            "rate-limit-client-backoff",
+            "mfa-recovery-flow"
+          ]
+        },
+        {
+          "query": "safe-schema-change",
+          "delta_ndcg": 0.0,
+          "before": [
+            "pg-zero-downtime-migration",
+            "search-index-alias-swap",
+            "zero-downtime-deploy-checklist"
+          ],
+          "after": [
+            "pg-zero-downtime-migration",
+            "search-index-alias-swap",
+            "zero-downtime-deploy-checklist"
+          ]
+        },
+        {
+          "query": "saml-login-outage",
+          "delta_ndcg": 0.0,
+          "before": [
+            "sso-certificate-expiry",
+            "sso-saml-onboarding",
+            "ssh-key-management"
+          ],
+          "after": [
+            "sso-certificate-expiry",
+            "sso-saml-onboarding",
+            "ssh-key-management"
+          ]
+        },
+        {
+          "query": "secret-leaked-git",
+          "delta_ndcg": 0.0,
+          "before": [
+            "secret-leak-response",
+            "jwt-revocation-strategies",
+            "pg-password-rotation"
+          ],
+          "after": [
+            "secret-leak-response",
+            "jwt-revocation-strategies",
+            "outbox-event-publishing"
+          ]
+        },
+        {
+          "query": "ssh-static-keys",
+          "delta_ndcg": 0.0,
+          "before": [
+            "ssh-key-management",
+            "api-auth-key-deprecation",
+            "security-key-inventory"
+          ],
+          "after": [
+            "ssh-key-management",
+            "api-auth-key-deprecation",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "stale-reads-replica",
+          "delta_ndcg": 0.0,
+          "before": [
+            "db-read-replica-routing",
+            "pg-streaming-replication-lag",
+            "pg-failover-runbook"
+          ],
+          "after": [
+            "db-read-replica-routing",
+            "pg-streaming-replication-lag",
+            "pg-failover-runbook"
+          ]
+        },
+        {
+          "query": "thundering-herd-cache",
+          "delta_ndcg": 0.0,
+          "before": [
+            "cache-stampede-mitigation",
+            "jwt-rotation-guide",
+            "redis-cluster-sharding"
+          ],
+          "after": [
+            "cache-stampede-mitigation",
+            "jwt-rotation-guide",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "tls-renewal",
+          "delta_ndcg": 0.0,
+          "before": [
+            "tls-cert-renewal",
+            "security-key-inventory",
+            "incident-oncall-handover"
+          ],
+          "after": [
+            "tls-cert-renewal",
+            "security-key-inventory",
+            "incident-oncall-handover"
+          ]
+        },
+        {
+          "query": "token-rotation",
+          "delta_ndcg": 0.0,
+          "before": [
+            "jwt-rotation-guide",
+            "security-key-inventory",
+            "jwt-revocation-strategies"
+          ],
+          "after": [
+            "jwt-rotation-guide",
+            "jwt-revocation-strategies",
+            "security-key-inventory"
+          ]
+        },
+        {
+          "query": "webhook-lag",
+          "delta_ndcg": 0.0,
+          "before": [
+            "webhook-retry-backoff",
+            "webhook-delivery-metrics",
+            "http-timeout-retries"
+          ],
+          "after": [
+            "webhook-retry-backoff",
+            "webhook-delivery-metrics",
+            "pg-overview-notes"
+          ]
+        },
+        {
+          "query": "canary-rollback",
+          "delta_ndcg": 0.016102679218689242,
+          "before": [
+            "canary-rollback-sop",
+            "zero-downtime-deploy-checklist",
+            "release-changelog-q3"
+          ],
+          "after": [
+            "canary-rollback-sop",
+            "release-changelog-q3",
+            "zero-downtime-deploy-checklist"
+          ]
+        },
+        {
+          "query": "redis-memory",
+          "delta_ndcg": 0.016102679218689242,
+          "before": [
+            "redis-eviction-tuning",
+            "read-through-cache-pattern",
+            "redis-persistence-rdb-aof"
+          ],
+          "after": [
+            "redis-eviction-tuning",
+            "redis-persistence-rdb-aof",
+            "pg-overview-notes"
+          ]
+        },
+        {
+          "query": "slow-sql-explain",
+          "delta_ndcg": 0.05323232387329979,
+          "before": [
+            "pg-index-tuning",
+            "search-index-alias-swap",
+            "service-latency-debugging"
+          ],
+          "after": [
+            "pg-index-tuning",
+            "search-index-alias-swap",
+            "db-query-timeout-guide"
+          ]
+        },
+        {
+          "query": "browser-cors-error",
+          "delta_ndcg": 0.06552281519378256,
+          "before": [
+            "cors-configuration-guide",
+            "cdn-cache-invalidation",
+            "api-key-lifecycle"
+          ],
+          "after": [
+            "cors-configuration-guide",
+            "cdn-cache-invalidation",
+            "csrf-protection-cookies"
+          ]
+        },
+        {
+          "query": "key-rotation-ambiguous",
+          "delta_ndcg": 0.07742030421143242,
+          "before": [
+            "jwt-rotation-guide",
+            "api-key-lifecycle",
+            "security-key-inventory"
+          ],
+          "after": [
+            "jwt-rotation-guide",
+            "api-key-lifecycle",
+            "ssh-key-management"
+          ]
+        },
+        {
+          "query": "gateway-502-504",
+          "delta_ndcg": 0.09622055974713983,
+          "before": [
+            "ingress-502-504-guide",
+            "connection-keepalive-tuning",
+            "http-timeout-retries"
+          ],
+          "after": [
+            "ingress-502-504-guide",
+            "connection-keepalive-tuning",
+            "load-balancer-timeouts"
+          ]
+        },
+        {
+          "query": "cache-ambiguous",
+          "delta_ndcg": 0.11429412301554442,
+          "before": [
+            "read-through-cache-pattern",
+            "cdn-cache-invalidation",
+            "jwt-rotation-guide"
+          ],
+          "after": [
+            "cdn-cache-invalidation",
+            "read-through-cache-pattern",
+            "jwt-rotation-guide"
+          ]
+        },
+        {
+          "query": "compromised-jwt-revoke",
+          "delta_ndcg": 0.14828281802720278,
+          "before": [
+            "jwt-revocation-strategies",
+            "pg-password-rotation",
+            "secret-leak-response"
+          ],
+          "after": [
+            "jwt-revocation-strategies",
+            "jwt-rotation-guide",
+            "pg-password-rotation"
+          ]
+        }
+      ]
     }
   },
   "deltas": [
     {
-      "query": "backup-restore",
-      "delta_ndcg": 0.0,
+      "query": "slow-sql-explain",
+      "delta_ndcg": -0.20151514190050257,
       "before": [
-        "pg-backup-restore",
-        "pg-failover-runbook",
-        "incident-oncall-handover"
+        "pg-index-tuning",
+        "api-pagination-performance",
+        "db-query-timeout-guide"
       ],
       "after": [
-        "pg-backup-restore",
-        "pg-failover-runbook",
-        "incident-oncall-handover"
+        "pg-index-tuning",
+        "search-index-alias-swap",
+        "db-query-timeout-guide"
+      ]
+    },
+    {
+      "query": "db-conn-exhausted",
+      "delta_ndcg": -0.06149358254883197,
+      "before": [
+        "pg-connection-pooling",
+        "browser-http-caching",
+        "connection-keepalive-tuning"
+      ],
+      "after": [
+        "pg-connection-pooling",
+        "mtls-service-mesh",
+        "pg-failover-runbook"
+      ]
+    },
+    {
+      "query": "timeout-ambiguous",
+      "delta_ndcg": -0.04811027987356992,
+      "before": [
+        "api-pagination-performance",
+        "db-query-timeout-guide",
+        "http-timeout-retries"
+      ],
+      "after": [
+        "db-query-timeout-guide",
+        "load-balancer-timeouts",
+        "webhook-retry-backoff"
+      ]
+    },
+    {
+      "query": "compromised-jwt-revoke",
+      "delta_ndcg": 0.0,
+      "before": [
+        "jwt-revocation-strategies",
+        "jwt-rotation-guide",
+        "pg-password-rotation"
+      ],
+      "after": [
+        "jwt-revocation-strategies",
+        "jwt-rotation-guide",
+        "pg-password-rotation"
+      ]
+    },
+    {
+      "query": "customer-api-key-rotate",
+      "delta_ndcg": 0.0,
+      "before": [
+        "api-key-lifecycle",
+        "jwt-rotation-guide",
+        "kms-envelope-encryption"
+      ],
+      "after": [
+        "api-key-lifecycle",
+        "jwt-rotation-guide",
+        "kms-envelope-encryption"
+      ]
+    },
+    {
+      "query": "db-bloat-wraparound",
+      "delta_ndcg": 0.0,
+      "before": [
+        "pg-vacuum-bloat",
+        "cursor-pagination-api",
+        "api-pagination-performance"
+      ],
+      "after": [
+        "pg-vacuum-bloat",
+        "cursor-pagination-api",
+        "queue-poison-message-alert"
       ]
     },
     {
@@ -156,26 +2295,194 @@
       "before": [
         "pg-failover-runbook",
         "pg-overview-notes",
-        "incident-oncall-handover"
+        "chaos-fault-injection"
       ],
       "after": [
         "pg-failover-runbook",
         "pg-overview-notes",
-        "incident-oncall-handover"
+        "pg-streaming-replication-lag"
       ]
     },
     {
-      "query": "redis-memory",
+      "query": "deploy-dropped-requests",
       "delta_ndcg": 0.0,
       "before": [
-        "redis-eviction-tuning",
-        "pg-overview-notes",
-        "jwt-rotation-guide"
+        "graceful-shutdown-sigterm",
+        "zero-downtime-deploy-checklist",
+        "api-gateway-throttling"
       ],
       "after": [
-        "redis-eviction-tuning",
-        "pg-overview-notes",
-        "jwt-rotation-guide"
+        "graceful-shutdown-sigterm",
+        "zero-downtime-deploy-checklist",
+        "pg-zero-downtime-migration"
+      ]
+    },
+    {
+      "query": "duplicate-payment-post",
+      "delta_ndcg": 0.0,
+      "before": [
+        "idempotency-keys-api",
+        "grpc-deadline-propagation",
+        "tail-latency-hedging"
+      ],
+      "after": [
+        "idempotency-keys-api",
+        "grpc-deadline-propagation",
+        "tail-latency-hedging"
+      ]
+    },
+    {
+      "query": "kafka-backlog",
+      "delta_ndcg": 0.0,
+      "before": [
+        "kafka-consumer-lag",
+        "pg-partitioning-strategy",
+        "async-io-event-loop"
+      ],
+      "after": [
+        "kafka-consumer-lag",
+        "pg-partitioning-strategy",
+        "nosql-hot-partition"
+      ]
+    },
+    {
+      "query": "pod-exit-137",
+      "delta_ndcg": 0.0,
+      "before": [
+        "k8s-oomkilled-debugging",
+        "k8s-hpa-autoscaling",
+        "mfa-recovery-flow"
+      ],
+      "after": [
+        "k8s-oomkilled-debugging",
+        "mfa-recovery-flow",
+        "k8s-hpa-autoscaling"
+      ]
+    },
+    {
+      "query": "pod-startup-loop",
+      "delta_ndcg": 0.0,
+      "before": [
+        "k8s-crashloopbackoff",
+        "k8s-probes-guide",
+        "circuit-breaker-pattern"
+      ],
+      "after": [
+        "k8s-probes-guide",
+        "k8s-crashloopbackoff",
+        "circuit-breaker-pattern"
+      ]
+    },
+    {
+      "query": "poison-message-dlq",
+      "delta_ndcg": 0.0,
+      "before": [
+        "rabbitmq-dlq-reprocessing",
+        "queue-poison-message-alert",
+        "webhook-retry-backoff"
+      ],
+      "after": [
+        "rabbitmq-dlq-reprocessing",
+        "queue-poison-message-alert",
+        "webhook-retry-backoff"
+      ]
+    },
+    {
+      "query": "purge-edge-assets",
+      "delta_ndcg": 0.0,
+      "before": [
+        "cdn-cache-invalidation",
+        "compression-gzip-brotli",
+        "api-auth-key-deprecation"
+      ],
+      "after": [
+        "cdn-cache-invalidation",
+        "compression-gzip-brotli",
+        "api-auth-key-deprecation"
+      ]
+    },
+    {
+      "query": "python-rss-growth",
+      "delta_ndcg": 0.0,
+      "before": [
+        "python-memory-leak-debug",
+        "k8s-oomkilled-debugging",
+        "api-gateway-throttling"
+      ],
+      "after": [
+        "python-memory-leak-debug",
+        "k8s-oomkilled-debugging",
+        "queue-poison-message-alert"
+      ]
+    },
+    {
+      "query": "saml-login-outage",
+      "delta_ndcg": 0.0,
+      "before": [
+        "sso-certificate-expiry",
+        "sso-saml-onboarding",
+        "ssh-key-management"
+      ],
+      "after": [
+        "sso-certificate-expiry",
+        "sso-saml-onboarding",
+        "ssh-key-management"
+      ]
+    },
+    {
+      "query": "secret-leaked-git",
+      "delta_ndcg": 0.0,
+      "before": [
+        "secret-leak-response",
+        "jwt-revocation-strategies",
+        "outbox-event-publishing"
+      ],
+      "after": [
+        "secret-leak-response",
+        "jwt-revocation-strategies",
+        "outbox-event-publishing"
+      ]
+    },
+    {
+      "query": "ssh-static-keys",
+      "delta_ndcg": 0.0,
+      "before": [
+        "ssh-key-management",
+        "api-auth-key-deprecation",
+        "security-key-inventory"
+      ],
+      "after": [
+        "ssh-key-management",
+        "api-auth-key-deprecation",
+        "security-key-inventory"
+      ]
+    },
+    {
+      "query": "stale-reads-replica",
+      "delta_ndcg": 0.0,
+      "before": [
+        "db-read-replica-routing",
+        "pg-streaming-replication-lag",
+        "pg-failover-runbook"
+      ],
+      "after": [
+        "db-read-replica-routing",
+        "pg-streaming-replication-lag",
+        "pg-failover-runbook"
+      ]
+    },
+    {
+      "query": "thundering-herd-cache",
+      "delta_ndcg": 0.0,
+      "before": [
+        "cache-stampede-mitigation",
+        "api-key-lifecycle",
+        "cdn-cache-invalidation"
+      ],
+      "after": [
+        "cache-stampede-mitigation",
+        "jwt-rotation-guide",
+        "security-key-inventory"
       ]
     },
     {
@@ -183,32 +2490,32 @@
       "delta_ndcg": 0.0,
       "before": [
         "tls-cert-renewal",
-        "incident-oncall-handover",
-        "pg-overview-notes"
+        "security-key-inventory",
+        "incident-oncall-handover"
       ],
       "after": [
         "tls-cert-renewal",
-        "incident-oncall-handover",
-        "pg-overview-notes"
+        "security-key-inventory",
+        "incident-oncall-handover"
       ]
     },
     {
-      "query": "webhook-lag",
+      "query": "token-rotation",
       "delta_ndcg": 0.0,
       "before": [
-        "webhook-retry-backoff",
-        "pg-overview-notes",
-        "release-changelog-q3"
+        "jwt-rotation-guide",
+        "jwt-revocation-strategies",
+        "security-key-inventory"
       ],
       "after": [
-        "webhook-retry-backoff",
-        "pg-overview-notes",
-        "release-changelog-q3"
+        "jwt-rotation-guide",
+        "jwt-revocation-strategies",
+        "security-key-inventory"
       ]
     },
     {
       "query": "canary-rollback",
-      "delta_ndcg": 0.017157772093260304,
+      "delta_ndcg": 0.016102679218689242,
       "before": [
         "canary-rollback-sop",
         "pg-overview-notes",
@@ -217,44 +2524,173 @@
       "after": [
         "canary-rollback-sop",
         "release-changelog-q3",
+        "zero-downtime-deploy-checklist"
+      ]
+    },
+    {
+      "query": "redis-memory",
+      "delta_ndcg": 0.016102679218689242,
+      "before": [
+        "redis-eviction-tuning",
+        "pg-overview-notes",
+        "redis-persistence-rdb-aof"
+      ],
+      "after": [
+        "redis-eviction-tuning",
+        "redis-persistence-rdb-aof",
         "pg-overview-notes"
+      ]
+    },
+    {
+      "query": "cache-ambiguous",
+      "delta_ndcg": 0.0304098640554904,
+      "before": [
+        "cdn-cache-invalidation",
+        "jwt-rotation-guide",
+        "read-through-cache-pattern"
+      ],
+      "after": [
+        "cdn-cache-invalidation",
+        "read-through-cache-pattern",
+        "jwt-rotation-guide"
+      ]
+    },
+    {
+      "query": "webhook-lag",
+      "delta_ndcg": 0.041818170280603084,
+      "before": [
+        "webhook-retry-backoff",
+        "pg-overview-notes",
+        "webhook-delivery-metrics"
+      ],
+      "after": [
+        "webhook-retry-backoff",
+        "webhook-delivery-metrics",
+        "pg-overview-notes"
+      ]
+    },
+    {
+      "query": "browser-cors-error",
+      "delta_ndcg": 0.06552281519378256,
+      "before": [
+        "cors-configuration-guide",
+        "cdn-cache-invalidation",
+        "annual-platform-roadmap"
+      ],
+      "after": [
+        "cors-configuration-guide",
+        "cdn-cache-invalidation",
+        "csrf-protection-cookies"
+      ]
+    },
+    {
+      "query": "key-rotation-ambiguous",
+      "delta_ndcg": 0.07742030421143242,
+      "before": [
+        "api-key-lifecycle",
+        "jwt-rotation-guide",
+        "security-key-inventory"
+      ],
+      "after": [
+        "jwt-rotation-guide",
+        "api-key-lifecycle",
+        "ssh-key-management"
+      ]
+    },
+    {
+      "query": "infra-manual-drift",
+      "delta_ndcg": 0.08268058728704286,
+      "before": [
+        "terraform-state-drift",
+        "cloud-cost-rightsizing",
+        "csrf-protection-cookies"
+      ],
+      "after": [
+        "terraform-state-drift",
+        "terraform-module-versioning",
+        "status-page-comms"
+      ]
+    },
+    {
+      "query": "gateway-502-504",
+      "delta_ndcg": 0.09622055974713983,
+      "before": [
+        "ingress-502-504-guide",
+        "connection-keepalive-tuning",
+        "http-timeout-retries"
+      ],
+      "after": [
+        "ingress-502-504-guide",
+        "connection-keepalive-tuning",
+        "load-balancer-timeouts"
+      ]
+    },
+    {
+      "query": "backup-restore",
+      "delta_ndcg": 0.13434342793366838,
+      "before": [
+        "pg-backup-restore",
+        "disaster-recovery-rto-rpo",
+        "pg-failover-runbook"
+      ],
+      "after": [
+        "pg-backup-restore",
+        "pg-wal-archiving-pitR",
+        "disaster-recovery-rto-rpo"
       ]
     },
     {
       "query": "rate-limit-headers",
-      "delta_ndcg": 0.017157772093260304,
+      "delta_ndcg": 0.15717173511906213,
       "before": [
+        "rate-limit-client-backoff",
         "rate-limit-policy",
-        "pg-overview-notes",
-        "webhook-retry-backoff"
+        "rabbitmq-dlq-reprocessing"
       ],
       "after": [
         "rate-limit-policy",
-        "webhook-retry-backoff",
-        "pg-overview-notes"
+        "rate-limit-client-backoff",
+        "mfa-recovery-flow"
       ]
     },
     {
-      "query": "token-rotation",
-      "delta_ndcg": 0.04416941065381996,
+      "query": "safe-schema-change",
+      "delta_ndcg": 0.15969697161989949,
       "before": [
-        "jwt-rotation-guide",
-        "cdn-cache-invalidation",
-        "oauth-token-troubleshooting"
+        "pg-zero-downtime-migration",
+        "search-index-alias-swap",
+        "jwt-rotation-guide"
       ],
       "after": [
-        "jwt-rotation-guide",
-        "oauth-token-troubleshooting",
-        "cdn-cache-invalidation"
+        "pg-zero-downtime-migration",
+        "search-index-alias-swap",
+        "zero-downtime-deploy-checklist"
+      ]
+    },
+    {
+      "query": "db-deadlock-timeout",
+      "delta_ndcg": 0.1686759863552082,
+      "before": [
+        "pg-lock-contention",
+        "sqlite-wal-concurrency",
+        "api-pagination-performance"
+      ],
+      "after": [
+        "pg-lock-contention",
+        "sqlite-wal-concurrency",
+        "db-query-timeout-guide"
       ]
     }
   ],
-  "regressions": 0,
+  "regressions": 3,
   "evaluation_scope": "supplied judgments; unjudged documents receive zero gain",
   "experiment": {
-    "corpus_size": 14,
-    "query_count": 8,
-    "baseline_method": "keyword_overlap_retrieve (unique term overlap)",
-    "candidate_method": "weighted_bm25_retrieve (BM25 k1=1.2, b=0.75, title_weight=2.5)"
+    "corpus_size": 128,
+    "query_count": 34,
+    "systems": {
+      "keyword_overlap": "keyword_overlap_retrieve (unique term overlap)",
+      "tfidf": "tfidf_retrieve (sublinear TF, smoothed IDF, L2 cosine norm)",
+      "bm25": "weighted_bm25_retrieve (BM25 k1=1.2, b=0.75, title_weight=2.5)"
+    }
   }
 }

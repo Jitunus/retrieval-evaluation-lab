@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run full unittest suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Run experiment without modifying tracked files
+        run: python examples/run_experiment.py --no-write
+
+      - name: Verify expected outputs and report schema
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          required_files = [
+              "examples/corpus.json",
+              "examples/queries.json",
+              "examples/judgments.json",
+              "examples/baseline_rankings.json",
+              "examples/tfidf_rankings.json",
+              "examples/candidate_rankings.json",
+              "examples/report.json",
+          ]
+          for rel_path in required_files:
+              path = Path(rel_path)
+              assert path.is_file(), f"Missing required artifact: {rel_path}"
+
+          corpus = json.loads(Path("examples/corpus.json").read_text(encoding="utf-8"))
+          queries = json.loads(Path("examples/queries.json").read_text(encoding="utf-8"))
+          report = json.loads(Path("examples/report.json").read_text(encoding="utf-8"))
+
+          assert len(corpus) >= 100, f"Expected >= 100 corpus docs, got {len(corpus)}"
+          assert len(queries) >= 30, f"Expected >= 30 queries, got {len(queries)}"
+          assert report.get("schema_version") == 1
+          assert isinstance(report.get("cutoff"), int) and report["cutoff"] > 0
+
+          for key in ("systems", "comparisons", "deltas", "regressions", "experiment"):
+              assert key in report, f"Missing report field: {key}"
+
+          expected_systems = {"keyword_overlap", "tfidf", "bm25"}
+          assert set(report["systems"]) == expected_systems, report["systems"].keys()
+          for name, data in report["systems"].items():
+              assert set(data["queries"]) == set(queries), f"Query mismatch in {name}"
+              for metric in ("precision", "recall", "rr", "ndcg"):
+                  assert metric in data["mean"], f"Missing mean metric {metric} in {name}"
+                  for qid, qdata in data["queries"].items():
+                      assert metric in qdata, f"Missing {metric} for {name}/{qid}"
+                      assert "unjudged" in qdata, f"Missing unjudged for {name}/{qid}"
+
+          expected_pairs = {
+              "tfidf_vs_keyword_overlap",
+              "bm25_vs_keyword_overlap",
+              "bm25_vs_tfidf",
+          }
+          assert set(report["comparisons"]) == expected_pairs, report["comparisons"].keys()
+          for pair_name, pair in report["comparisons"].items():
+              for field in ("baseline", "candidate", "regressions", "improvements", "unchanged", "deltas"):
+                  assert field in pair, f"Missing {field} in comparison {pair_name}"
+              assert len(pair["deltas"]) == len(queries), f"Delta count mismatch in {pair_name}"
+
+          print("CI artifact and report schema verification passed.")
+          PY
+
+      - name: Verify tracked output files remain unchanged
+        run: git diff --exit-code

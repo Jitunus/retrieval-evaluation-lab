@@ -1,7 +1,11 @@
-"""Run the deterministic retrieval benchmark and generate JSON artifacts.
+"""Run the deterministic three-system retrieval benchmark and write JSON reports.
 
-Evaluates a keyword-overlap baseline against a title-weighted BM25 candidate
-on the exact same corpus, queries, and graded relevance judgments.
+Compares three stdlib-only retrievers on the exact same corpus, queries, and
+graded relevance judgments:
+
+- ``keyword_overlap`` (baseline: unique term overlap)
+- ``tfidf`` (sublinear TF-IDF with smoothed IDF and L2 cosine normalization)
+- ``bm25`` (Okapi BM25 with ``k1=1.2``, ``b=0.75``, ``title_weight=2.5``)
 """
 
 from __future__ import annotations
@@ -16,10 +20,16 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from cli import run as evaluate_run  # noqa: E402
-from examples.retrievers import run_retrievers  # noqa: E402
+from examples.retrievers import run_all_retrievers  # noqa: E402
+from main import compare_systems  # noqa: E402
 
 EXAMPLES_DIR = Path(__file__).resolve().parent
+SYSTEM_ORDER = ("keyword_overlap", "tfidf", "bm25")
+PAIRWISE_COMPARISONS = (
+    ("tfidf_vs_keyword_overlap", "keyword_overlap", "tfidf"),
+    ("bm25_vs_keyword_overlap", "keyword_overlap", "bm25"),
+    ("bm25_vs_tfidf", "tfidf", "bm25"),
+)
 
 
 def _load_json(path: Path) -> Any:
@@ -31,67 +41,128 @@ def _write_json(path: Path, data: Any) -> None:
     path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
 
 
+def _build_pairwise_summary(
+    systems_metrics: dict[str, dict[str, dict]],
+    rankings_by_system: dict[str, dict[str, list[str]]],
+    judgments: dict[str, dict[str, int]],
+    baseline_name: str,
+    candidate_name: str,
+) -> dict[str, Any]:
+    deltas = []
+    for query_id in judgments:
+        base_ndcg = systems_metrics[baseline_name]["queries"][query_id]["ndcg"]
+        cand_ndcg = systems_metrics[candidate_name]["queries"][query_id]["ndcg"]
+        deltas.append(
+            {
+                "query": query_id,
+                "delta_ndcg": cand_ndcg - base_ndcg,
+                "before": rankings_by_system[baseline_name][query_id],
+                "after": rankings_by_system[candidate_name][query_id],
+            }
+        )
+    deltas.sort(key=lambda item: (item["delta_ndcg"], item["query"]))
+    return {
+        "baseline": baseline_name,
+        "candidate": candidate_name,
+        "regressions": sum(1 for item in deltas if item["delta_ndcg"] < 0),
+        "improvements": sum(1 for item in deltas if item["delta_ndcg"] > 0),
+        "unchanged": sum(1 for item in deltas if item["delta_ndcg"] == 0),
+        "deltas": deltas,
+    }
+
+
 def execute_experiment(
     *,
     k: int = 3,
     write_outputs: bool = True,
     examples_dir: Path = EXAMPLES_DIR,
 ) -> dict[str, Any]:
-    """Execute both retrievers and return the schema-versioned evaluation report."""
+    """Execute all three retrievers and return the evaluation report."""
     corpus = _load_json(examples_dir / "corpus.json")
     queries = _load_json(examples_dir / "queries.json")
     judgments = _load_json(examples_dir / "judgments.json")
 
-    baseline, candidate = run_retrievers(corpus, queries, top_k=k)
-    report = evaluate_run(baseline, candidate, judgments, k=k)
-    report["experiment"] = {
-        "corpus_size": len(corpus),
-        "query_count": len(queries),
-        "baseline_method": "keyword_overlap_retrieve (unique term overlap)",
-        "candidate_method": "weighted_bm25_retrieve (BM25 k1=1.2, b=0.75, title_weight=2.5)",
+    rankings_by_system = run_all_retrievers(corpus, queries, top_k=k)
+    systems_metrics = compare_systems(rankings_by_system, judgments, k)
+
+    comparisons = {
+        pair_name: _build_pairwise_summary(
+            systems_metrics, rankings_by_system, judgments, base_name, cand_name
+        )
+        for pair_name, base_name, cand_name in PAIRWISE_COMPARISONS
+    }
+
+    primary_pair = comparisons["bm25_vs_keyword_overlap"]
+    report: dict[str, Any] = {
+        "schema_version": 1,
+        "cutoff": k,
+        "systems": systems_metrics,
+        "comparisons": comparisons,
+        # Top-level deltas/regressions keep compatibility with the 2-system CLI schema
+        "deltas": primary_pair["deltas"],
+        "regressions": primary_pair["regressions"],
+        "evaluation_scope": "supplied judgments; unjudged documents receive zero gain",
+        "experiment": {
+            "corpus_size": len(corpus),
+            "query_count": len(queries),
+            "systems": {
+                "keyword_overlap": "keyword_overlap_retrieve (unique term overlap)",
+                "tfidf": "tfidf_retrieve (sublinear TF, smoothed IDF, L2 cosine norm)",
+                "bm25": "weighted_bm25_retrieve (BM25 k1=1.2, b=0.75, title_weight=2.5)",
+            },
+        },
     }
 
     if write_outputs:
-        _write_json(examples_dir / "baseline_rankings.json", baseline)
-        _write_json(examples_dir / "candidate_rankings.json", candidate)
+        _write_json(examples_dir / "baseline_rankings.json", rankings_by_system["keyword_overlap"])
+        _write_json(examples_dir / "tfidf_rankings.json", rankings_by_system["tfidf"])
+        _write_json(examples_dir / "candidate_rankings.json", rankings_by_system["bm25"])
         _write_json(examples_dir / "report.json", report)
 
     return report
 
 
 def _format_summary(report: dict[str, Any]) -> str:
+    exp = report["experiment"]
     lines = [
-        f"Retrieval Evaluation Experiment (k={report['cutoff']})",
-        f"Baseline : {report['experiment']['baseline_method']}",
-        f"Candidate: {report['experiment']['candidate_method']}",
+        f"Three-System Retrieval Evaluation (k={report['cutoff']}, "
+        f"{exp['corpus_size']} docs, {exp['query_count']} queries)",
         "",
-        "Macro averages:",
+        "Systems:",
     ]
-    for system_name in ("baseline", "candidate"):
-        mean = report["systems"][system_name]["mean"]
+    for name in SYSTEM_ORDER:
+        lines.append(f"  {name:<16} {exp['systems'][name]}")
+
+    lines.extend(["", "Macro averages:"])
+    for name in SYSTEM_ORDER:
+        mean = report["systems"][name]["mean"]
         lines.append(
-            f"  {system_name:<10} precision={mean['precision']:.4f}  "
+            f"  {name:<16} precision={mean['precision']:.4f}  "
             f"recall={mean['recall']:.4f}  rr={mean['rr']:.4f}  ndcg={mean['ndcg']:.4f}"
         )
 
-    lines.extend(["", "Per-query NDCG deltas (sorted worst-first):"])
-    for item in report["deltas"]:
-        query_id = item["query"]
-        base_unjudged = report["systems"]["baseline"]["queries"][query_id]["unjudged"]
-        cand_unjudged = report["systems"]["candidate"]["queries"][query_id]["unjudged"]
-        status = (
-            "REGRESSED"
-            if item["delta_ndcg"] < 0
-            else "IMPROVED"
-            if item["delta_ndcg"] > 0
-            else "UNCHANGED"
-        )
+    lines.extend(["", "Pairwise NDCG summary:"])
+    for pair_name, _, _ in PAIRWISE_COMPARISONS:
+        pair = report["comparisons"][pair_name]
         lines.append(
-            f"  {query_id:<18} delta_ndcg={item['delta_ndcg']:+.4f}  [{status}]  "
-            f"unjudged(b/c)={base_unjudged}/{cand_unjudged}"
+            f"  {pair_name:<26} improved={pair['improvements']:<2}  "
+            f"regressed={pair['regressions']:<2}  unchanged={pair['unchanged']:<2}"
         )
-    lines.append("")
-    lines.append(f"Total regressions: {report['regressions']}")
+
+    lines.extend(["", "Top differences (bm25 vs keyword_overlap, sorted worst-first):"])
+    for item in report["comparisons"]["bm25_vs_keyword_overlap"]["deltas"]:
+        if item["delta_ndcg"] == 0:
+            continue
+        status = "REGRESSED" if item["delta_ndcg"] < 0 else "IMPROVED"
+        lines.append(f"  {item['query']:<24} delta_ndcg={item['delta_ndcg']:+.4f}  [{status}]")
+
+    lines.extend(["", "Top differences (bm25 vs tfidf, sorted worst-first):"])
+    for item in report["comparisons"]["bm25_vs_tfidf"]["deltas"]:
+        if item["delta_ndcg"] == 0:
+            continue
+        status = "REGRESSED" if item["delta_ndcg"] < 0 else "IMPROVED"
+        lines.append(f"  {item['query']:<24} delta_ndcg={item['delta_ndcg']:+.4f}  [{status}]")
+
     return "\n".join(lines)
 
 
@@ -106,7 +177,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--fail-on-regression",
         action="store_true",
-        help="Return exit code 1 when any query regresses.",
+        help="Return exit code 1 if bm25 regresses on any query vs keyword_overlap.",
     )
     args = parser.parse_args(argv)
 

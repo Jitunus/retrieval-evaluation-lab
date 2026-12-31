@@ -1,42 +1,172 @@
 {
   "backup-restore": [
     "pg-backup-restore",
-    "pg-failover-runbook",
-    "incident-oncall-handover"
+    "disaster-recovery-rto-rpo",
+    "pg-failover-runbook"
+  ],
+  "browser-cors-error": [
+    "cors-configuration-guide",
+    "cdn-cache-invalidation",
+    "annual-platform-roadmap"
+  ],
+  "cache-ambiguous": [
+    "cdn-cache-invalidation",
+    "jwt-rotation-guide",
+    "read-through-cache-pattern"
   ],
   "canary-rollback": [
     "canary-rollback-sop",
     "pg-overview-notes",
     "release-changelog-q3"
   ],
+  "compromised-jwt-revoke": [
+    "jwt-revocation-strategies",
+    "jwt-rotation-guide",
+    "pg-password-rotation"
+  ],
+  "customer-api-key-rotate": [
+    "api-key-lifecycle",
+    "jwt-rotation-guide",
+    "kms-envelope-encryption"
+  ],
+  "db-bloat-wraparound": [
+    "pg-vacuum-bloat",
+    "cursor-pagination-api",
+    "api-pagination-performance"
+  ],
+  "db-conn-exhausted": [
+    "pg-connection-pooling",
+    "browser-http-caching",
+    "connection-keepalive-tuning"
+  ],
+  "db-deadlock-timeout": [
+    "pg-lock-contention",
+    "sqlite-wal-concurrency",
+    "api-pagination-performance"
+  ],
   "db-failover": [
     "pg-failover-runbook",
     "pg-overview-notes",
-    "incident-oncall-handover"
+    "chaos-fault-injection"
+  ],
+  "deploy-dropped-requests": [
+    "graceful-shutdown-sigterm",
+    "zero-downtime-deploy-checklist",
+    "api-gateway-throttling"
+  ],
+  "duplicate-payment-post": [
+    "idempotency-keys-api",
+    "grpc-deadline-propagation",
+    "tail-latency-hedging"
+  ],
+  "gateway-502-504": [
+    "ingress-502-504-guide",
+    "connection-keepalive-tuning",
+    "http-timeout-retries"
+  ],
+  "infra-manual-drift": [
+    "terraform-state-drift",
+    "cloud-cost-rightsizing",
+    "csrf-protection-cookies"
+  ],
+  "kafka-backlog": [
+    "kafka-consumer-lag",
+    "pg-partitioning-strategy",
+    "async-io-event-loop"
+  ],
+  "key-rotation-ambiguous": [
+    "api-key-lifecycle",
+    "jwt-rotation-guide",
+    "security-key-inventory"
+  ],
+  "pod-exit-137": [
+    "k8s-oomkilled-debugging",
+    "k8s-hpa-autoscaling",
+    "mfa-recovery-flow"
+  ],
+  "pod-startup-loop": [
+    "k8s-crashloopbackoff",
+    "k8s-probes-guide",
+    "circuit-breaker-pattern"
+  ],
+  "poison-message-dlq": [
+    "rabbitmq-dlq-reprocessing",
+    "queue-poison-message-alert",
+    "webhook-retry-backoff"
+  ],
+  "purge-edge-assets": [
+    "cdn-cache-invalidation",
+    "compression-gzip-brotli",
+    "api-auth-key-deprecation"
+  ],
+  "python-rss-growth": [
+    "python-memory-leak-debug",
+    "k8s-oomkilled-debugging",
+    "api-gateway-throttling"
   ],
   "rate-limit-headers": [
+    "rate-limit-client-backoff",
     "rate-limit-policy",
-    "pg-overview-notes",
-    "webhook-retry-backoff"
+    "rabbitmq-dlq-reprocessing"
   ],
   "redis-memory": [
     "redis-eviction-tuning",
     "pg-overview-notes",
+    "redis-persistence-rdb-aof"
+  ],
+  "safe-schema-change": [
+    "pg-zero-downtime-migration",
+    "search-index-alias-swap",
     "jwt-rotation-guide"
+  ],
+  "saml-login-outage": [
+    "sso-certificate-expiry",
+    "sso-saml-onboarding",
+    "ssh-key-management"
+  ],
+  "secret-leaked-git": [
+    "secret-leak-response",
+    "jwt-revocation-strategies",
+    "outbox-event-publishing"
+  ],
+  "slow-sql-explain": [
+    "pg-index-tuning",
+    "api-pagination-performance",
+    "db-query-timeout-guide"
+  ],
+  "ssh-static-keys": [
+    "ssh-key-management",
+    "api-auth-key-deprecation",
+    "security-key-inventory"
+  ],
+  "stale-reads-replica": [
+    "db-read-replica-routing",
+    "pg-streaming-replication-lag",
+    "pg-failover-runbook"
+  ],
+  "thundering-herd-cache": [
+    "cache-stampede-mitigation",
+    "api-key-lifecycle",
+    "cdn-cache-invalidation"
+  ],
+  "timeout-ambiguous": [
+    "api-pagination-performance",
+    "db-query-timeout-guide",
+    "http-timeout-retries"
   ],
   "tls-renewal": [
     "tls-cert-renewal",
-    "incident-oncall-handover",
-    "pg-overview-notes"
+    "security-key-inventory",
+    "incident-oncall-handover"
   ],
   "token-rotation": [
     "jwt-rotation-guide",
-    "cdn-cache-invalidation",
-    "oauth-token-troubleshooting"
+    "jwt-revocation-strategies",
+    "security-key-inventory"
   ],
   "webhook-lag": [
     "webhook-retry-backoff",
     "pg-overview-notes",
-    "release-changelog-q3"
+    "webhook-delivery-metrics"
   ]
 }
