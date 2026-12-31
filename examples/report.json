@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "cutoff": 3,
+  "systems": {
+    "baseline": {
+      "queries": {
+        "db-failover": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 0
+        },
+        "token-rotation": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.95583058934618,
+          "unjudged": 1
+        },
+        "redis-memory": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 1
+        },
+        "canary-rollback": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 0
+        },
+        "tls-renewal": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "webhook-lag": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 0
+        },
+        "backup-restore": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 1
+        },
+        "rate-limit-headers": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 0
+        }
+      },
+      "mean": {
+        "precision": 0.5833333333333333,
+        "recall": 0.875,
+        "rr": 1.0,
+        "ndcg": 0.9673745123115391
+      }
+    },
+    "candidate": {
+      "queries": {
+        "db-failover": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 0
+        },
+        "token-rotation": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 1
+        },
+        "redis-memory": {
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "rr": 1.0,
+          "ndcg": 0.9173194127129571,
+          "unjudged": 1
+        },
+        "canary-rollback": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "tls-renewal": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        },
+        "webhook-lag": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 0.9828422279067397,
+          "unjudged": 0
+        },
+        "backup-restore": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 1
+        },
+        "rate-limit-headers": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "rr": 1.0,
+          "ndcg": 1.0,
+          "unjudged": 0
+        }
+      },
+      "mean": {
+        "precision": 0.5833333333333333,
+        "recall": 0.875,
+        "rr": 1.0,
+        "ndcg": 0.9771851316665817
+      }
+    }
+  },
+  "deltas": [
+    {
+      "query": "backup-restore",
+      "delta_ndcg": 0.0,
+      "before": [
+        "pg-backup-restore",
+        "pg-failover-runbook",
+        "incident-oncall-handover"
+      ],
+      "after": [
+        "pg-backup-restore",
+        "pg-failover-runbook",
+        "incident-oncall-handover"
+      ]
+    },
+    {
+      "query": "db-failover",
+      "delta_ndcg": 0.0,
+      "before": [
+        "pg-failover-runbook",
+        "pg-overview-notes",
+        "incident-oncall-handover"
+      ],
+      "after": [
+        "pg-failover-runbook",
+        "pg-overview-notes",
+        "incident-oncall-handover"
+      ]
+    },
+    {
+      "query": "redis-memory",
+      "delta_ndcg": 0.0,
+      "before": [
+        "redis-eviction-tuning",
+        "pg-overview-notes",
+        "jwt-rotation-guide"
+      ],
+      "after": [
+        "redis-eviction-tuning",
+        "pg-overview-notes",
+        "jwt-rotation-guide"
+      ]
+    },
+    {
+      "query": "tls-renewal",
+      "delta_ndcg": 0.0,
+      "before": [
+        "tls-cert-renewal",
+        "incident-oncall-handover",
+        "pg-overview-notes"
+      ],
+      "after": [
+        "tls-cert-renewal",
+        "incident-oncall-handover",
+        "pg-overview-notes"
+      ]
+    },
+    {
+      "query": "webhook-lag",
+      "delta_ndcg": 0.0,
+      "before": [
+        "webhook-retry-backoff",
+        "pg-overview-notes",
+        "release-changelog-q3"
+      ],
+      "after": [
+        "webhook-retry-backoff",
+        "pg-overview-notes",
+        "release-changelog-q3"
+      ]
+    },
+    {
+      "query": "canary-rollback",
+      "delta_ndcg": 0.017157772093260304,
+      "before": [
+        "canary-rollback-sop",
+        "pg-overview-notes",
+        "release-changelog-q3"
+      ],
+      "after": [
+        "canary-rollback-sop",
+        "release-changelog-q3",
+        "pg-overview-notes"
+      ]
+    },
+    {
+      "query": "rate-limit-headers",
+      "delta_ndcg": 0.017157772093260304,
+      "before": [
+        "rate-limit-policy",
+        "pg-overview-notes",
+        "webhook-retry-backoff"
+      ],
+      "after": [
+        "rate-limit-policy",
+        "webhook-retry-backoff",
+        "pg-overview-notes"
+      ]
+    },
+    {
+      "query": "token-rotation",
+      "delta_ndcg": 0.04416941065381996,
+      "before": [
+        "jwt-rotation-guide",
+        "cdn-cache-invalidation",
+        "oauth-token-troubleshooting"
+      ],
+      "after": [
+        "jwt-rotation-guide",
+        "oauth-token-troubleshooting",
+        "cdn-cache-invalidation"
+      ]
+    }
+  ],
+  "regressions": 0,
+  "evaluation_scope": "supplied judgments; unjudged documents receive zero gain",
+  "experiment": {
+    "corpus_size": 14,
+    "query_count": 8,
+    "baseline_method": "keyword_overlap_retrieve (unique term overlap)",
+    "candidate_method": "weighted_bm25_retrieve (BM25 k1=1.2, b=0.75, title_weight=2.5)"
+  }
+}

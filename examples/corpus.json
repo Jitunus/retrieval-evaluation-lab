@@ -1,0 +1,72 @@
+[
+  {
+    "id": "pg-failover-runbook",
+    "title": "PostgreSQL Primary Failover Runbook",
+    "body": "Step-by-step recovery procedure when the primary PostgreSQL database fails health checks. Verify replication lag, promote the standby replica, update connection pooler routing, and confirm write traffic resumes without split-brain."
+  },
+  {
+    "id": "pg-backup-restore",
+    "title": "Database Backup Verification and Restore Guide",
+    "body": "How to restore daily PostgreSQL snapshots into an isolated staging cluster, run checksum validation, replay WAL archives, and measure recovery point objective after data corruption."
+  },
+  {
+    "id": "pg-overview-notes",
+    "title": "Engineering Architecture Quarterly Notes",
+    "body": "Broad quarterly summary mentioning PostgreSQL database scaling, failover drills, replica capacity planning, rotation of TLS certificates, Redis cache eviction tuning, API rate limiting goals, deployment rollback metrics, queue worker staffing, webhook retry backlog, onboarding checklist updates, and budget reviews for the next quarter."
+  },
+  {
+    "id": "jwt-rotation-guide",
+    "title": "JWT Signing Key Rotation Guide",
+    "body": "Rotate RS256 signing keys with zero downtime. Publish the new public key in the JWKS endpoint, wait for cache TTL expiration, switch token signing to the new key id, and retire the expired key after verifying active sessions."
+  },
+  {
+    "id": "oauth-token-troubleshooting",
+    "title": "API Token Expiration Troubleshooting",
+    "body": "Diagnose 401 unauthorized responses caused by expired access tokens, clock skew between microservices, or stale JWKS caches. Verify signature algorithm headers and refresh token revocation records."
+  },
+  {
+    "id": "redis-eviction-tuning",
+    "title": "Redis Cache Eviction and Memory Tuning",
+    "body": "Prevent cache thrashing and out-of-memory errors by choosing allkeys-lru or volatile-lfu policies, configuring maxmemory headroom, setting explicit TTLs on session keys, and monitoring eviction rates in Grafana."
+  },
+  {
+    "id": "cdn-cache-invalidation",
+    "title": "CDN Cache Invalidation Playbook",
+    "body": "Purge stale static assets across edge regions using versioned asset hashes and surrogate key headers. Avoid full wildcard purges during peak traffic to protect origin latency."
+  },
+  {
+    "id": "canary-rollback-sop",
+    "title": "Canary Deployment Rollback Procedure",
+    "body": "Abort a bad canary rollout immediately when error rate or p95 latency breaches alert thresholds. Shift traffic back to the previous stable revision, freeze automated promotions, and attach logs to the incident ticket."
+  },
+  {
+    "id": "release-changelog-q3",
+    "title": "Platform Release Changelog",
+    "body": "Summary of recent platform changes including faster canary deployment pipelines, updated webhook retry intervals, improved rollback audit logging, new dashboard themes, and minor documentation edits."
+  },
+  {
+    "id": "tls-cert-renewal",
+    "title": "TLS Certificate Renewal Automation",
+    "body": "Automate HTTPS certificate issuance and renewal with ACME DNS-01 challenges. Monitor certificate expiry alerts at 30 days and 7 days, and verify ingress controllers reload renewed chains without dropping connections."
+  },
+  {
+    "id": "rate-limit-policy",
+    "title": "Public API Rate Limiting Policy",
+    "body": "Protect backend services using token bucket rate limits per API key and tenant tier. Return HTTP 429 with Retry-After headers and expose remaining quota headers so clients can back off gracefully."
+  },
+  {
+    "id": "webhook-retry-backoff",
+    "title": "Webhook Retry Queue and Backoff Design",
+    "body": "Handle downstream timeouts in the webhook delivery queue using exponential backoff with jitter, dead-letter queues after five attempts, idempotency keys, and alerting when consumer lag exceeds ten minutes."
+  },
+  {
+    "id": "incident-oncall-handover",
+    "title": "On-Call Incident Handover Checklist",
+    "body": "Standard checklist for rotating on-call engineers: review active alerts, unresolved database failover follow-ups, certificate expiry warnings, pending rollback reviews, and customer communication drafts."
+  },
+  {
+    "id": "new-hire-onboarding",
+    "title": "Backend Engineer Onboarding Guide",
+    "body": "First-week setup checklist for new backend engineers: request repository access, install local Python tools, run unit tests, configure staging API tokens, and shadow one deployment and on-call shift."
+  }
+]

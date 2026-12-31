@@ -17,7 +17,7 @@ env/
 *.pem
 *.key
 
-# Logs & temporary files
+# Logs & ad-hoc report outputs (examples/report.json is intentionally tracked)
 *.log
 retrieval-diff.json
 

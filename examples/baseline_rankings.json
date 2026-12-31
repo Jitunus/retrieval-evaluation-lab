@@ -1,0 +1,42 @@
+{
+  "backup-restore": [
+    "pg-backup-restore",
+    "pg-failover-runbook",
+    "incident-oncall-handover"
+  ],
+  "canary-rollback": [
+    "canary-rollback-sop",
+    "pg-overview-notes",
+    "release-changelog-q3"
+  ],
+  "db-failover": [
+    "pg-failover-runbook",
+    "pg-overview-notes",
+    "incident-oncall-handover"
+  ],
+  "rate-limit-headers": [
+    "rate-limit-policy",
+    "pg-overview-notes",
+    "webhook-retry-backoff"
+  ],
+  "redis-memory": [
+    "redis-eviction-tuning",
+    "pg-overview-notes",
+    "jwt-rotation-guide"
+  ],
+  "tls-renewal": [
+    "tls-cert-renewal",
+    "incident-oncall-handover",
+    "pg-overview-notes"
+  ],
+  "token-rotation": [
+    "jwt-rotation-guide",
+    "cdn-cache-invalidation",
+    "oauth-token-troubleshooting"
+  ],
+  "webhook-lag": [
+    "webhook-retry-backoff",
+    "pg-overview-notes",
+    "release-changelog-q3"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "db-failover": {
+    "pg-failover-runbook": 3,
+    "pg-backup-restore": 1,
+    "pg-overview-notes": 0,
+    "incident-oncall-handover": 0
+  },
+  "token-rotation": {
+    "jwt-rotation-guide": 3,
+    "oauth-token-troubleshooting": 2,
+    "new-hire-onboarding": 0
+  },
+  "redis-memory": {
+    "redis-eviction-tuning": 3,
+    "cdn-cache-invalidation": 1,
+    "pg-overview-notes": 0
+  },
+  "canary-rollback": {
+    "canary-rollback-sop": 3,
+    "release-changelog-q3": 1,
+    "pg-overview-notes": 0
+  },
+  "tls-renewal": {
+    "tls-cert-renewal": 3,
+    "incident-oncall-handover": 1,
+    "pg-overview-notes": 0
+  },
+  "webhook-lag": {
+    "webhook-retry-backoff": 3,
+    "release-changelog-q3": 1,
+    "pg-overview-notes": 0
+  },
+  "backup-restore": {
+    "pg-backup-restore": 3,
+    "pg-failover-runbook": 1,
+    "pg-overview-notes": 0
+  },
+  "rate-limit-headers": {
+    "rate-limit-policy": 3,
+    "webhook-retry-backoff": 1,
+    "pg-overview-notes": 0
+  }
+}

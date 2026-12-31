@@ -1,0 +1,10 @@
+{
+  "db-failover": "postgresql primary failover replica",
+  "token-rotation": "rotate jwt signing key jwks",
+  "redis-memory": "redis cache eviction memory ttl",
+  "canary-rollback": "canary deployment rollback error rate",
+  "tls-renewal": "tls certificate renewal expiry",
+  "webhook-lag": "webhook retry queue backoff lag",
+  "backup-restore": "database restore backup recovery snapshots wal",
+  "rate-limit-headers": "rate limit 429 retry after headers"
+}

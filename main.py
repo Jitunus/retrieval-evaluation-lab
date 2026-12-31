@@ -1,19 +1,41 @@
-"""Retrieval Evaluation Lab learner workspace.
+"""Core evaluation library for ranked retrieval with graded relevance.
 
-Stage 1 implements validation for rankings, graded relevance judgments,
-and the evaluation cutoff k. Stage 2 implements binary precision and
-recall at k. Stage 3 implements reciprocal rank (``rr``) and NDCG at k.
-Stage 4 remains an unimplemented stub.
+Provides four composable stages using only the Python standard library:
+
+1. Input contract validation (:func:`validate`).
+2. Binary cutoff metrics (:func:`precision_recall`).
+3. Rank-sensitive metrics (:func:`rank_metrics` — RR@k and NDCG@k).
+4. Multi-system comparison with macro averaging (:func:`compare_systems`).
+
+Unjudged documents (present in a ranking but absent from ``judgments``) receive
+zero gain/relevance and are counted explicitly so incomplete labeling stays
+visible in evaluation reports.
 """
 
+from __future__ import annotations
+
 import math
+from collections.abc import Sequence
 
 MIN_GRADE = 0
 MAX_GRADE = 3
+METRIC_NAMES = ("precision", "recall", "rr", "ndcg")
+
+Ranking = Sequence[str]
+Judgments = dict[str, int]
+QueryJudgments = dict[str, Judgments]
+SystemRankings = dict[str, list[str]]
+Systems = dict[str, SystemRankings]
 
 
-def _validate_doc_id(doc_id, source):
-    """Validate that a document id is a non-empty string."""
+def _validate_cutoff(k: int) -> None:
+    """Validate that cutoff ``k`` is a strictly positive integer (not bool)."""
+    if isinstance(k, bool) or not isinstance(k, int) or k <= 0:
+        raise ValueError(f"Invalid cutoff k: {k!r}. Expected a positive integer.")
+
+
+def _validate_doc_id(doc_id: object, source: str) -> None:
+    """Validate that a document id is a non-empty, non-blank string."""
     if not isinstance(doc_id, str) or not doc_id.strip():
         raise ValueError(
             f"Invalid document id in {source}: {doc_id!r}. "
@@ -21,23 +43,22 @@ def _validate_doc_id(doc_id, source):
         )
 
 
-def validate(ranking, judgments, k):
-    """Validate a ranking, graded judgments, and cutoff k.
+def validate(ranking: Ranking, judgments: Judgments, k: int) -> bool:
+    """Validate a single query ranking, its graded judgments, and cutoff ``k``.
 
     Args:
         ranking: Ordered list or tuple of unique document id strings.
-            Documents absent from judgments are allowed (treated as unjudged).
-        judgments: Dict mapping document id strings to integer grades in 0..3.
-        k: Positive integer cutoff (must not be a bool).
+            Documents absent from ``judgments`` are allowed (treated as unjudged).
+        judgments: Dict mapping document id strings to integer grades in ``0..3``.
+        k: Positive integer cutoff (booleans are rejected).
 
     Returns:
-        True when all inputs satisfy the Stage 1 evaluation contract.
+        ``True`` when all inputs satisfy the evaluation contract.
 
     Raises:
-        ValueError: If k, ranking, or judgments violate the contract.
+        ValueError: If ``k``, ``ranking``, or ``judgments`` violate the contract.
     """
-    if isinstance(k, bool) or not isinstance(k, int) or k <= 0:
-        raise ValueError(f"Invalid cutoff k: {k!r}. Expected a positive integer.")
+    _validate_cutoff(k)
 
     if not isinstance(ranking, (list, tuple)):
         raise ValueError(
@@ -51,7 +72,7 @@ def validate(ranking, judgments, k):
             "Expected a dict mapping document ids to integer grades (0 to 3)."
         )
 
-    seen = set()
+    seen: set[str] = set()
     for index, doc_id in enumerate(ranking):
         _validate_doc_id(doc_id, f"ranking[{index}]")
         if doc_id in seen:
@@ -63,7 +84,11 @@ def validate(ranking, judgments, k):
 
     for doc_id, grade in judgments.items():
         _validate_doc_id(doc_id, "judgments")
-        if isinstance(grade, bool) or not isinstance(grade, int) or not (MIN_GRADE <= grade <= MAX_GRADE):
+        if (
+            isinstance(grade, bool)
+            or not isinstance(grade, int)
+            or not (MIN_GRADE <= grade <= MAX_GRADE)
+        ):
             raise ValueError(
                 f"Invalid relevance grade for document {doc_id!r}: {grade!r}. "
                 f"Expected an integer from {MIN_GRADE} to {MAX_GRADE} (booleans are not allowed)."
@@ -72,19 +97,21 @@ def validate(ranking, judgments, k):
     return True
 
 
-def precision_recall(ranking, judgments, k):
+def precision_recall(
+    ranking: Ranking, judgments: Judgments, k: int
+) -> dict[str, float]:
     """Compute binary precision@k and recall@k for positive relevance grades.
 
     Args:
         ranking: Ordered list or tuple of unique document id strings.
-        judgments: Dict mapping document id strings to integer grades in 0..3.
-            Only documents with grade > 0 are counted as relevant.
+        judgments: Dict mapping document id strings to integer grades in ``0..3``.
+            Only documents with ``grade > 0`` are counted as relevant.
         k: Positive integer cutoff.
 
     Returns:
-        Dict with keys ``"precision"`` and ``"recall"`` as floats.
-        Precision always divides by ``k`` (even when fewer than ``k`` results
-        are returned). Recall is ``0.0`` when no relevant documents exist.
+        Dict with float keys ``"precision"`` and ``"recall"``. Precision always
+        divides by ``k`` even when fewer than ``k`` documents are returned.
+        Recall is ``0.0`` when no relevant documents exist in ``judgments``.
     """
     validate(ranking, judgments, k)
 
@@ -96,7 +123,7 @@ def precision_recall(ranking, judgments, k):
     return {"precision": precision, "recall": recall}
 
 
-def _dcg(grades):
+def _dcg(grades: Sequence[int]) -> float:
     """Compute discounted cumulative gain for an ordered sequence of grades."""
     return sum(
         (2**grade - 1) / math.log2(position + 1)
@@ -104,18 +131,19 @@ def _dcg(grades):
     )
 
 
-def rank_metrics(ranking, judgments, k):
-    """Compute reciprocal rank (``"rr"``) and NDCG (``"ndcg"``) at cutoff k.
+def rank_metrics(ranking: Ranking, judgments: Judgments, k: int) -> dict[str, float]:
+    """Compute reciprocal rank (``"rr"``) and NDCG (``"ndcg"``) at cutoff ``k``.
 
     Args:
         ranking: Ordered list or tuple of unique document id strings.
-            Unjudged documents are treated as grade 0.
-        judgments: Dict mapping document id strings to integer grades in 0..3.
+            Unjudged documents are treated as grade ``0``.
+        judgments: Dict mapping document id strings to integer grades in ``0..3``.
         k: Positive integer cutoff.
 
     Returns:
-        Dict with keys ``"rr"`` and ``"ndcg"`` as floats.
-        - ``"rr"`` is ``1 / (index + 1)`` for the first document with grade > 0
+        Dict with float keys ``"rr"`` and ``"ndcg"``:
+
+        - ``"rr"`` is ``1 / (index + 1)`` for the first document with ``grade > 0``
           in ``ranking[:k]``, or ``0.0`` if none appears.
         - ``"ndcg"`` is ``DCG@k / IDCG@k`` using gain ``2**grade - 1`` and
           discount ``log2(position + 1)``, or ``0.0`` when ``IDCG@k`` is zero.
@@ -138,7 +166,9 @@ def rank_metrics(ranking, judgments, k):
     return {"rr": rr, "ndcg": ndcg}
 
 
-def compare_systems(systems, judgments, k):
+def compare_systems(
+    systems: Systems, judgments: QueryJudgments, k: int
+) -> dict[str, dict[str, dict]]:
     """Evaluate named retrieval systems on a shared set of judged queries.
 
     Args:
@@ -155,8 +185,7 @@ def compare_systems(systems, judgments, k):
         ``mean`` holds the macro average of the four score metrics across all
         judged queries (``0.0`` when ``judgments`` is empty).
     """
-    if isinstance(k, bool) or not isinstance(k, int) or k <= 0:
-        raise ValueError(f"Invalid cutoff k: {k!r}. Expected a positive integer.")
+    _validate_cutoff(k)
 
     if not isinstance(systems, dict):
         raise ValueError(
@@ -170,8 +199,7 @@ def compare_systems(systems, judgments, k):
             "Expected a dict mapping query ids to {doc_id: grade} dicts."
         )
 
-    metric_names = ("precision", "recall", "rr", "ndcg")
-    results = {}
+    results: dict[str, dict[str, dict]] = {}
 
     for system_name, system_rankings in systems.items():
         if not isinstance(system_rankings, dict):
@@ -181,7 +209,7 @@ def compare_systems(systems, judgments, k):
                 f"got {type(system_rankings).__name__}."
             )
 
-        per_query = {}
+        per_query: dict[str, dict[str, float | int]] = {}
         for query_id, query_judgments in judgments.items():
             if query_id not in system_rankings:
                 raise ValueError(
@@ -204,10 +232,10 @@ def compare_systems(systems, judgments, k):
         if per_query:
             mean = {
                 metric: sum(entry[metric] for entry in per_query.values()) / len(per_query)
-                for metric in metric_names
+                for metric in METRIC_NAMES
             }
         else:
-            mean = {metric: 0.0 for metric in metric_names}
+            mean = {metric: 0.0 for metric in METRIC_NAMES}
 
         results[system_name] = {"queries": per_query, "mean": mean}
 
