@@ -18,7 +18,12 @@ retrieval-evaluation-lab/
 │   ├── queries.json             # 34 realistic queries (synonyms, confusable topics, ambiguous queries)
 │   ├── judgments.json           # Graded relevance judgments (0..3) with unjudged docs left visible
 │   ├── retrievers.py            # Deterministic keyword_overlap, tfidf, and weighted_bm25 retrievers
-│   ├── run_experiment.py        # 3-system reproducible experiment runner
+│   ├── run_experiment.py        # 3-system reproducible experiment runner (supports --judgments)
+│   ├── judgment_pool.py         # Pooling, human-review validation, and safe judgment merging
+│   ├── statistical_analysis.py  # Paired bootstrap CI & sign-flip randomization test
+│   ├── statistical_report_v2.json # Paired tfidf vs bm25 NDCG@3 analysis on audited v2 labels
+│   ├── judgment_pool.json       # Generated union pool across all 3 systems (136 unique pairs)
+│   ├── review_queue.json        # Unjudged pairs awaiting manual grading (54 pairs, grade: null)
 │   ├── baseline_rankings.json   # Generated rankings: keyword_overlap
 │   ├── tfidf_rankings.json      # Generated rankings: tfidf
 │   ├── candidate_rankings.json  # Generated rankings: bm25
@@ -29,7 +34,9 @@ retrieval-evaluation-lab/
 │   ├── test_comparison.py       # 6 tests: macro averaging, independence, unjudged counts
 │   ├── test_cli.py              # 4 tests: cli.run() and subprocess exit codes
 │   ├── test_tfidf.py            # 6 tests: TF-IDF math, IDF, L2 norm, tie-breaking
-│   └── test_experiment.py       # 6 tests: benchmark scale, determinism, 3-system schema
+│   ├── test_experiment.py       # 6 tests: benchmark scale, determinism, 3-system schema
+│   ├── test_judgment_pool.py    # 10 tests: pooling, validation, safe merge, CLI workflow
+│   └── test_statistical_analysis.py # 7 tests: paired diffs, bootstrap, randomization, validation
 ├── README.md
 └── .gitignore
 ```
@@ -103,7 +110,7 @@ python3 -m unittest discover -s tests -v
 ### Actual Test Results
 
 ```text
-Ran 47 tests in 4.070s
+Ran 64 tests in 7.610s
 
 OK
 ```
@@ -114,6 +121,8 @@ OK
 - `tests/test_cli.py` — 4 tests
 - `tests/test_tfidf.py` — 6 tests
 - `tests/test_experiment.py` — 6 tests
+- `tests/test_judgment_pool.py` — 10 tests
+- `tests/test_statistical_analysis.py` — 7 tests
 
 ## One-Command Three-System Benchmark
 
@@ -161,6 +170,57 @@ python3 cli.py examples/tfidf_rankings.json examples/candidate_rankings.json exa
 
 Full per-query scores, rankings, and sorted deltas are saved in [examples/report.json](examples/report.json) (SHA-256: `d5b5711a6f77d0ff762c802f4cb2e6b383e6bfe30eae9d38968f27989444d2df`).
 
+## Judgment Pooling & Human Review Workflow
+
+Across the 34 queries and 3 retrievers, `29–32` of `102` top-3 slots per system are currently unjudged and receive zero gain. [examples/judgment_pool.py](examples/judgment_pool.py) provides a safe, deterministic pooling workflow that keeps human labels strictly separate from retrieval rankings and **never** overwrites or fabricates judgments:
+
+1. **Generate the pool and review queue** (union of top-`k` docs retrieved by all three systems):
+   ```bash
+   python3 examples/judgment_pool.py build
+   ```
+   Current output: `136` unique query-document pairs across `34` queries (`82` already judged, `54` pending human review).
+   - `examples/judgment_pool.json` holds every pooled pair with `query_id`, `doc_id`, `retrieved_by`, document text, and read-only `existing_grade`.
+   - `examples/review_queue.json` holds **only unjudged pairs**, all initialized to `"grade": null`.
+
+2. **Review and assign human grades** in `examples/review_queue.json`:
+   Replace `"grade": null` with an integer from `0` to `3` (or leave `null` to skip for now). Do not edit `query_id` or `doc_id`.
+   - `0` — Not relevant
+   - `1` — Marginally relevant (passing mention or loosely related)
+   - `2` — Relevant (partially answers the query)
+   - `3` — Highly relevant (directly answers the query)
+
+3. **Validate your review file** (checks invalid grades, booleans, duplicate pairs, unknown query/doc IDs, and conflicts with existing labels):
+   ```bash
+   python3 examples/judgment_pool.py validate
+   ```
+
+4. **Merge safely into a separate expanded judgments file** (preserves all existing labels; never overwrites or deletes `examples/judgments.json`):
+   ```bash
+   python3 examples/judgment_pool.py merge --out examples/judgments_expanded.json
+   ```
+
+5. **Rerun evaluation with the expanded human judgments** (retrieval algorithms and baseline `examples/report.json` remain unchanged):
+   ```bash
+   python3 examples/run_experiment.py --judgments examples/judgments_expanded.json --report-out examples/report_expanded.json
+   ```
+
+## Paired Statistical Significance Testing
+
+Because `tfidf` and `bm25` are evaluated on the **exact same 34 queries**, query difficulty is shared across both systems. Comparing them as independent samples throws away that pairing and inflates variance. [examples/statistical_analysis.py](examples/statistical_analysis.py) analyzes the per-query paired differences $d_q = \text{NDCG}_q(\text{tfidf}) - \text{NDCG}_q(\text{bm25})$ using fixed-seed standard-library tests:
+
+```bash
+python3 examples/statistical_analysis.py
+```
+
+**Actual result on audited v2 judgments (`examples/statistical_report_v2.json`):**
+- **Mean paired difference:** `+0.001310` (`tfidf` wins `7`, `bm25` wins `6`, ties `21`).
+- **95% paired bootstrap CI** (`10,000` resamples, `seed=42`): **`[-0.021030, +0.025394]`**.
+  This means if we repeatedly resampled similar query sets with replacement, the middle 95% of mean differences span from `bm25` leading by `0.021` to `tfidf` leading by `0.025` — **zero is squarely inside the interval**.
+- **Two-sided paired randomization test** (`100,000` sign-flip iterations, `seed=42`): **`p = 0.9157`**.
+  Assuming the two systems are exchangeable on each query (true difference = `0`), a difference at least as large as `0.001310` occurs about **92% of the time** by chance alone.
+
+**Takeaway:** A tiny mean metric gain (`+0.0013` NDCG@3) should never automatically be called a meaningful improvement. With `p = 0.9157` and a confidence interval spanning zero, these 34 queries show **no statistically significant difference** between `tfidf` and `bm25` at $\alpha = 0.05$.
+
 ## GitHub Actions CI
 
 [.github/workflows/ci.yml](.github/workflows/ci.yml) runs automatically on every `push` to `main` and every `pull_request` across Python **3.10, 3.11, 3.12, and 3.13**:
@@ -180,7 +240,7 @@ A **regression** is any individual query where `candidate_ndcg - baseline_ndcg <
 - **Partial relevance judgments:** Out of 102 top-3 slots per system, 29–32 are currently unjudged and receive zero gain. Some observed "regressions" (such as `pg-streaming-replication-lag` on `db-failover`) may actually be relevant documents awaiting human grading.
 - **Lexical tokenization only:** All three retrievers use lowercase alphanumeric splitting without stemming, stopword filtering, phrase matching, or semantic embeddings.
 - **Untuned hyperparameters:** BM25 uses standard defaults (`k1=1.2`, `b=0.75`, `title_weight=2.5`) rather than cross-validated parameters.
-- **No statistical significance test yet:** Small aggregate gains like `+0.0083` NDCG (`bm25` vs `tfidf`) should be validated with paired bootstrap/randomization tests before drawing strong conclusions.
+- **Small sample size / low statistical power:** On 34 queries (only 13 with non-zero `tfidf` vs. `bm25` differences), paired testing shows no statistically significant difference (`p = 0.9157`, 95% CI `[-0.021030, +0.025394]`). A much larger query set is needed to detect subtle ranking differences reliably.
 
 ## References
 

@@ -1,0 +1,267 @@
+{
+  "backup-restore": {
+    "disaster-recovery-rto-rpo": 1,
+    "pg-backup-restore": 3,
+    "pg-failover-runbook": 1,
+    "pg-overview-notes": 0,
+    "pg-wal-archiving-pitR": 2
+  },
+  "browser-cors-error": {
+    "annual-platform-roadmap": 0,
+    "api-key-lifecycle": 0,
+    "cdn-cache-invalidation": 0,
+    "cors-configuration-guide": 3,
+    "csp-header-hardening": 0,
+    "csrf-protection-cookies": 1
+  },
+  "cache-ambiguous": {
+    "browser-http-caching": 2,
+    "cache-headers-api-gateway": 1,
+    "cache-stampede-mitigation": 2,
+    "cdn-cache-invalidation": 3,
+    "dns-cache-ttl-cutover": 1,
+    "jwt-rotation-guide": 0,
+    "read-through-cache-pattern": 2,
+    "redis-eviction-tuning": 3
+  },
+  "canary-rollback": {
+    "blue-green-deployment": 1,
+    "canary-rollback-sop": 3,
+    "pg-overview-notes": 0,
+    "release-changelog-q3": 1,
+    "zero-downtime-deploy-checklist": 2
+  },
+  "compromised-jwt-revoke": {
+    "jwt-revocation-strategies": 3,
+    "jwt-rotation-guide": 2,
+    "oauth-token-troubleshooting": 1,
+    "pg-password-rotation": 0,
+    "secret-leak-response": 1
+  },
+  "customer-api-key-rotate": {
+    "api-auth-key-deprecation": 2,
+    "api-key-lifecycle": 3,
+    "jwt-rotation-guide": 1,
+    "kms-envelope-encryption": 0,
+    "security-key-inventory": 1
+  },
+  "db-bloat-wraparound": {
+    "api-pagination-performance": 0,
+    "cursor-pagination-api": 0,
+    "pg-index-tuning": 1,
+    "pg-partitioning-strategy": 0,
+    "pg-vacuum-bloat": 3,
+    "queue-poison-message-alert": 0
+  },
+  "db-conn-exhausted": {
+    "browser-http-caching": 0,
+    "connection-keepalive-tuning": 1,
+    "mtls-service-mesh": 0,
+    "oauth-token-troubleshooting": 0,
+    "pg-connection-pooling": 3,
+    "pg-failover-runbook": 0,
+    "service-latency-debugging": 1
+  },
+  "db-deadlock-timeout": {
+    "api-pagination-performance": 0,
+    "db-query-timeout-guide": 2,
+    "pg-lock-contention": 3,
+    "sqlite-wal-concurrency": 0
+  },
+  "db-failover": {
+    "chaos-fault-injection": 1,
+    "db-read-replica-routing": 1,
+    "dns-outage-failover": 1,
+    "incident-oncall-handover": 0,
+    "pg-backup-restore": 1,
+    "pg-failover-runbook": 3,
+    "pg-overview-notes": 0,
+    "pg-streaming-replication-lag": 2
+  },
+  "deploy-dropped-requests": {
+    "api-gateway-throttling": 0,
+    "canary-rollback-sop": 1,
+    "graceful-shutdown-sigterm": 3,
+    "pg-zero-downtime-migration": 0,
+    "pod-disruption-budgets": 1,
+    "zero-downtime-deploy-checklist": 2
+  },
+  "duplicate-payment-post": {
+    "grpc-deadline-propagation": 0,
+    "http-timeout-retries": 1,
+    "idempotency-keys-api": 3,
+    "outbox-event-publishing": 1,
+    "tail-latency-hedging": 1,
+    "webhook-retry-backoff": 1
+  },
+  "gateway-502-504": {
+    "connection-keepalive-tuning": 2,
+    "http-timeout-retries": 1,
+    "ingress-502-504-guide": 3,
+    "load-balancer-timeouts": 2
+  },
+  "infra-manual-drift": {
+    "cloud-cost-rightsizing": 0,
+    "csrf-protection-cookies": 0,
+    "env-config-management": 0,
+    "status-page-comms": 0,
+    "terraform-module-versioning": 1,
+    "terraform-state-drift": 3
+  },
+  "kafka-backlog": {
+    "async-io-event-loop": 0,
+    "kafka-consumer-lag": 3,
+    "nosql-hot-partition": 0,
+    "pg-partitioning-strategy": 0,
+    "queue-poison-message-alert": 1,
+    "webhook-retry-backoff": 0
+  },
+  "key-rotation-ambiguous": {
+    "api-key-lifecycle": 3,
+    "jwt-rotation-guide": 3,
+    "kms-envelope-encryption": 2,
+    "pg-password-rotation": 1,
+    "security-key-inventory": 1,
+    "ssh-key-management": 2,
+    "webhook-hmac-signing": 2
+  },
+  "pod-exit-137": {
+    "k8s-crashloopbackoff": 2,
+    "k8s-hpa-autoscaling": 1,
+    "k8s-node-disk-pressure": 0,
+    "k8s-oomkilled-debugging": 3,
+    "mfa-recovery-flow": 0,
+    "python-memory-leak-debug": 1
+  },
+  "pod-startup-loop": {
+    "circuit-breaker-pattern": 0,
+    "k8s-crashloopbackoff": 3,
+    "k8s-oomkilled-debugging": 1,
+    "k8s-probes-guide": 3
+  },
+  "poison-message-dlq": {
+    "batch-job-checkpointing": 1,
+    "queue-poison-message-alert": 2,
+    "rabbitmq-dlq-reprocessing": 3,
+    "webhook-retry-backoff": 1
+  },
+  "purge-edge-assets": {
+    "api-auth-key-deprecation": 0,
+    "browser-http-caching": 1,
+    "cache-headers-api-gateway": 1,
+    "cdn-cache-invalidation": 3,
+    "compression-gzip-brotli": 0
+  },
+  "python-rss-growth": {
+    "api-gateway-throttling": 0,
+    "cpu-profiling-flamegraphs": 1,
+    "k8s-oomkilled-debugging": 2,
+    "python-memory-leak-debug": 3,
+    "python-virtualenv-setup": 0,
+    "queue-poison-message-alert": 0
+  },
+  "rate-limit-headers": {
+    "api-gateway-throttling": 1,
+    "http-timeout-retries": 2,
+    "mfa-recovery-flow": 0,
+    "pg-overview-notes": 0,
+    "rabbitmq-dlq-reprocessing": 0,
+    "rate-limit-client-backoff": 2,
+    "rate-limit-policy": 3,
+    "webhook-retry-backoff": 1
+  },
+  "redis-memory": {
+    "cdn-cache-invalidation": 1,
+    "pg-overview-notes": 0,
+    "read-through-cache-pattern": 1,
+    "redis-eviction-tuning": 3,
+    "redis-persistence-rdb-aof": 1
+  },
+  "safe-schema-change": {
+    "jwt-rotation-guide": 0,
+    "pg-zero-downtime-migration": 3,
+    "schema-registry-compat": 1,
+    "search-index-alias-swap": 1,
+    "zero-downtime-deploy-checklist": 2
+  },
+  "saml-login-outage": {
+    "incident-severity-matrix": 0,
+    "ssh-key-management": 0,
+    "sso-certificate-expiry": 3,
+    "sso-saml-onboarding": 2,
+    "tls-cert-renewal": 1
+  },
+  "secret-leaked-git": {
+    "api-key-lifecycle": 1,
+    "jwt-revocation-strategies": 1,
+    "outbox-event-publishing": 0,
+    "pg-password-rotation": 1,
+    "secret-leak-response": 3,
+    "structured-logging-guide": 1
+  },
+  "slow-sql-explain": {
+    "api-pagination-performance": 2,
+    "db-query-timeout-guide": 1,
+    "pg-index-tuning": 3,
+    "pg-lock-contention": 1,
+    "pg-vacuum-bloat": 1,
+    "search-index-alias-swap": 0,
+    "service-latency-debugging": 1
+  },
+  "ssh-static-keys": {
+    "api-auth-key-deprecation": 0,
+    "security-key-inventory": 1,
+    "ssh-key-management": 3,
+    "tls-cert-renewal": 0
+  },
+  "stale-reads-replica": {
+    "db-read-replica-routing": 3,
+    "pg-failover-runbook": 1,
+    "pg-overview-notes": 0,
+    "pg-streaming-replication-lag": 3
+  },
+  "thundering-herd-cache": {
+    "api-key-lifecycle": 0,
+    "cache-stampede-mitigation": 3,
+    "cdn-cache-invalidation": 1,
+    "jwt-rotation-guide": 0,
+    "read-through-cache-pattern": 1,
+    "redis-cluster-sharding": 1,
+    "redis-eviction-tuning": 1,
+    "security-key-inventory": 0
+  },
+  "timeout-ambiguous": {
+    "api-pagination-performance": 1,
+    "circuit-breaker-pattern": 1,
+    "db-query-timeout-guide": 2,
+    "grpc-deadline-propagation": 2,
+    "http-timeout-retries": 3,
+    "ingress-502-504-guide": 1,
+    "load-balancer-timeouts": 2,
+    "tail-latency-hedging": 2,
+    "webhook-endpoint-timeouts": 1,
+    "webhook-retry-backoff": 2
+  },
+  "tls-renewal": {
+    "incident-oncall-handover": 1,
+    "pg-overview-notes": 0,
+    "security-key-inventory": 1,
+    "tls-cert-renewal": 3,
+    "tls-cipher-standards": 1
+  },
+  "token-rotation": {
+    "jwt-revocation-strategies": 1,
+    "jwt-rotation-guide": 3,
+    "new-hire-onboarding": 0,
+    "oauth-token-troubleshooting": 2,
+    "security-key-inventory": 1
+  },
+  "webhook-lag": {
+    "http-timeout-retries": 1,
+    "pg-overview-notes": 0,
+    "release-changelog-q3": 1,
+    "webhook-delivery-metrics": 2,
+    "webhook-endpoint-timeouts": 1,
+    "webhook-retry-backoff": 3
+  }
+}

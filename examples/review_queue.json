@@ -1,0 +1,648 @@
+{
+  "schema_version": 1,
+  "cutoff": 3,
+  "instructions": "Assign 'grade' an integer from 0 to 3 for each query-document pair, or leave it as null to skip for now. Do not edit query_id or doc_id.",
+  "grade_scale": {
+    "0": "Not relevant",
+    "1": "Marginally relevant (passing mention or loosely related)",
+    "2": "Relevant (partially answers the query)",
+    "3": "Highly relevant (directly answers the query)"
+  },
+  "summary": {
+    "pending_review_pairs": 54
+  },
+  "items": [
+    {
+      "query_id": "browser-cors-error",
+      "query": "preflight options wildcard origin credentialed api",
+      "doc_id": "annual-platform-roadmap",
+      "title": "Annual Platform Reliability Roadmap Summary",
+      "body": "Executive overview covering cloud cost savings, database failover automation, search relevance tuning, Kubernetes autoscaling, API gateway quotas, security audit readiness, log retention, incident postmortems, developer onboarding, and hiring plans.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "browser-cors-error",
+      "query": "preflight options wildcard origin credentialed api",
+      "doc_id": "api-key-lifecycle",
+      "title": "Customer API Key Rotation and Scoping",
+      "body": "Generate hashed API keys with least-privilege scopes and explicit expiration dates. Support overlapping primary and secondary keys during rotation so customer integrations migrate without service disruption.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "browser-cors-error",
+      "query": "preflight options wildcard origin credentialed api",
+      "doc_id": "cdn-cache-invalidation",
+      "title": "CDN Cache Invalidation Playbook",
+      "body": "Purge stale static assets across edge regions using versioned asset hashes and surrogate key headers. Avoid full wildcard purges during peak traffic to protect origin latency.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "cache-ambiguous",
+      "query": "cache invalidation ttl",
+      "doc_id": "jwt-rotation-guide",
+      "title": "JWT Signing Key Rotation Guide",
+      "body": "Rotate RS256 signing keys with zero downtime. Publish the new public key in the JWKS endpoint, wait for cache TTL expiration, switch token signing to the new key id, and retire the expired key after verifying active sessions.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "canary-rollback",
+      "query": "canary deployment rollback error rate",
+      "doc_id": "zero-downtime-deploy-checklist",
+      "title": "Zero-Downtime Production Release Checklist",
+      "body": "Pre-flight checklist for rolling out backend changes: verify expand-and-contract migrations, confirm graceful SIGTERM draining, check canary alerts, enable rollback kill switches, and monitor error budgets.",
+      "retrieved_by": [
+        "bm25",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "compromised-jwt-revoke",
+      "query": "revoke stolen stateless jwt token denylist",
+      "doc_id": "pg-password-rotation",
+      "title": "Database Service Password Rotation Procedure",
+      "body": "Rotate PostgreSQL application role credentials without outage using dual active passwords. Update secret store entries, restart stateless workers gradually, verify zero auth failures, and revoke the old role password.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "customer-api-key-rotate",
+      "query": "rotate customer key scopes expiration",
+      "doc_id": "kms-envelope-encryption",
+      "title": "KMS Envelope Encryption for Sensitive Fields",
+      "body": "Encrypt customer PII with per-record data encryption keys wrapped by a cloud KMS master key. Rotate master keys annually and decrypt fields strictly inside authorized backend boundaries.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-bloat-wraparound",
+      "query": "dead tuples wraparound autovacuum slow table",
+      "doc_id": "api-pagination-performance",
+      "title": "Indexing Deep Pagination and Filter Queries",
+      "body": "Fix slow page-100 list API calls caused by large offsets and unsorted filters. Combine covering indexes, cursor tokens, and query timeout guards to keep p95 latency predictable.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-bloat-wraparound",
+      "query": "dead tuples wraparound autovacuum slow table",
+      "doc_id": "cursor-pagination-api",
+      "title": "Cursor vs Offset Pagination for Large Lists",
+      "body": "Avoid slow OFFSET scans and duplicate items during concurrent inserts by using opaque keyset cursors sorted on indexed (created_at, id) tuples. Return next_cursor and stable total estimates.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-bloat-wraparound",
+      "query": "dead tuples wraparound autovacuum slow table",
+      "doc_id": "queue-poison-message-alert",
+      "title": "Alerting on Dead-Letter Queue Growth",
+      "body": "Notify service owners whenever dead-letter queue depth rises above zero for five minutes. Include sample message metadata, original queue name, and safe replay command links.",
+      "retrieved_by": [
+        "bm25",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-conn-exhausted",
+      "query": "max connections exhaustion pooler microservices",
+      "doc_id": "browser-http-caching",
+      "title": "HTTP Cache-Control and ETag Strategy",
+      "body": "Use immutable max-age headers for fingerprinted JS/CSS bundles and ETag conditional requests for dynamic JSON endpoints. Verify Vary headers include Accept-Encoding and authorization boundaries.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-conn-exhausted",
+      "query": "max connections exhaustion pooler microservices",
+      "doc_id": "mtls-service-mesh",
+      "title": "Mutual TLS Between Microservices",
+      "body": "Enforce encrypted, authenticated service-to-service traffic using mutual TLS certificates issued by SPIFFE identities. Configure automatic leaf rotation every 24 hours and verify fallback alert thresholds.",
+      "retrieved_by": [
+        "bm25"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-conn-exhausted",
+      "query": "max connections exhaustion pooler microservices",
+      "doc_id": "oauth-token-troubleshooting",
+      "title": "API Token Expiration Troubleshooting",
+      "body": "Diagnose 401 unauthorized responses caused by expired access tokens, clock skew between microservices, or stale JWKS caches. Verify signature algorithm headers and refresh token revocation records.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-deadlock-timeout",
+      "query": "blocked writes lock timeout deadlock",
+      "doc_id": "api-pagination-performance",
+      "title": "Indexing Deep Pagination and Filter Queries",
+      "body": "Fix slow page-100 list API calls caused by large offsets and unsorted filters. Combine covering indexes, cursor tokens, and query timeout guards to keep p95 latency predictable.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-failover",
+      "query": "postgresql primary failover replica",
+      "doc_id": "chaos-fault-injection",
+      "title": "Safe Fault Injection and Game Day Drills",
+      "body": "Validate failover playbooks by injecting controlled packet loss, replica crashes, and dependency timeouts during scheduled game days. Abort drills automatically if live error budgets degrade.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "db-failover",
+      "query": "postgresql primary failover replica",
+      "doc_id": "pg-streaming-replication-lag",
+      "title": "Debugging Streaming Replication Lag",
+      "body": "Resolve stale read-replica results when WAL replay falls behind the primary node. Inspect pg_stat_replication byte lag, check disk IOPS saturation, and monitor replication slots that retain excess WAL segments.",
+      "retrieved_by": [
+        "bm25"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "deploy-dropped-requests",
+      "query": "dropped requests rolling deploy sigterm drain",
+      "doc_id": "api-gateway-throttling",
+      "title": "API Gateway Burst Limits and Per-Tenant Quotas",
+      "body": "Isolate noisy neighbors at the edge gateway using sliding-window counters keyed on tenant ID and route group. Emit metrics on rejected 429 requests to differentiate attacks from growth.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "deploy-dropped-requests",
+      "query": "dropped requests rolling deploy sigterm drain",
+      "doc_id": "pg-zero-downtime-migration",
+      "title": "Zero-Downtime Schema Migration Pattern",
+      "body": "Roll out relational schema changes safely with the expand-and-contract pattern. Add nullable columns first, backfill in small batches, create indexes concurrently, deploy reader updates, and drop obsolete columns last.",
+      "retrieved_by": [
+        "bm25",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "duplicate-payment-post",
+      "query": "duplicate charge retry timed out post request",
+      "doc_id": "grpc-deadline-propagation",
+      "title": "gRPC Timeouts and Deadline Propagation",
+      "body": "Pass remaining request deadlines downstream across microservice hops so timed-out work stops immediately instead of wasting CPU. Map DEADLINE_EXCEEDED cleanly to client-facing errors.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "duplicate-payment-post",
+      "query": "duplicate charge retry timed out post request",
+      "doc_id": "tail-latency-hedging",
+      "title": "Cutting Tail Latency with Request Hedging",
+      "body": "Reduce p99 read latency on multi-replica storage calls by issuing a hedged retry after the p95 delay threshold. Restrict hedging strictly to idempotent reads and cap total retry amplification.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "infra-manual-drift",
+      "query": "infrastructure changed manually console state drift",
+      "doc_id": "cloud-cost-rightsizing",
+      "title": "Cloud Compute Rightsizing and Spot Workloads",
+      "body": "Cut infrastructure waste by matching instance families to actual CPU and memory utilization histograms. Move interruptible batch jobs to spot capacity with checkpointing.",
+      "retrieved_by": [
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "infra-manual-drift",
+      "query": "infrastructure changed manually console state drift",
+      "doc_id": "csrf-protection-cookies",
+      "title": "CSRF Protection with SameSite Cookies",
+      "body": "Defend cookie-authenticated web apps against cross-site request forgery by combining SameSite=Lax cookies, origin header checks, and anti-CSRF synchronizer tokens on state-changing requests.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "infra-manual-drift",
+      "query": "infrastructure changed manually console state drift",
+      "doc_id": "status-page-comms",
+      "title": "Customer Incident Communication Playbook",
+      "body": "Publish clear, jargon-free status page updates within 15 minutes of confirming an outage. State affected features, known workarounds, next update time, and confirm full recovery clearly.",
+      "retrieved_by": [
+        "bm25"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "kafka-backlog",
+      "query": "event processing backlog partition rebalance consumer",
+      "doc_id": "async-io-event-loop",
+      "title": "Avoiding Event Loop Blocking in Async Python",
+      "body": "Prevent tail-latency spikes when synchronous disk I/O, CPU compression, or blocking DB drivers stall an asyncio event loop. Offload blocking work to thread pools and enable slow-callback debug alerts.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "kafka-backlog",
+      "query": "event processing backlog partition rebalance consumer",
+      "doc_id": "nosql-hot-partition",
+      "title": "Fixing Hot Partition Keys in DynamoDB",
+      "body": "Prevent write throttling caused by uneven shard traffic on sequential tenant keys. Apply write sharding suffixes, cache frequently read metadata, and inspect consumed capacity metrics per partition.",
+      "retrieved_by": [
+        "bm25",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "kafka-backlog",
+      "query": "event processing backlog partition rebalance consumer",
+      "doc_id": "pg-partitioning-strategy",
+      "title": "Time-Series Table Partitioning in PostgreSQL",
+      "body": "Manage multi-billion-row event tables using declarative monthly range partitions. Enable partition pruning for dashboard queries and archive cold partitions to object storage before detaching them.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "pod-exit-137",
+      "query": "container exit code 137 memory limit restart",
+      "doc_id": "k8s-hpa-autoscaling",
+      "title": "Horizontal Pod Autoscaler Tuning Best Practices",
+      "body": "Scale stateless deployments smoothly using CPU, memory, or custom queue-depth metrics. Configure stabilization windows to prevent thrashing and verify accurate container resource requests first.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "pod-exit-137",
+      "query": "container exit code 137 memory limit restart",
+      "doc_id": "mfa-recovery-flow",
+      "title": "MFA Enrollment and Recovery Code Security",
+      "body": "Support WebAuthn passkeys and TOTP authenticators alongside single-use hashed recovery codes. Rate-limit verification attempts and trigger security notifications whenever a factor is removed.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "pod-startup-loop",
+      "query": "pod failing startup liveness probe restart loop",
+      "doc_id": "circuit-breaker-pattern",
+      "title": "Circuit Breaker Pattern for Failing Dependencies",
+      "body": "Fail fast when an upstream dependency exhibits sustained error rates so caller thread pools do not saturate. Transition cleanly between closed, open, and half-open probe states.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "purge-edge-assets",
+      "query": "purge stale static assets edge wildcard",
+      "doc_id": "api-auth-key-deprecation",
+      "title": "Legacy Static API Token Deprecation Notice",
+      "body": "Sunset plan for un-scoped static API tokens in favor of short-lived OAuth bearer tokens and scoped customer keys. Includes migration checklist and 401 troubleshooting pointers.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "purge-edge-assets",
+      "query": "purge stale static assets edge wildcard",
+      "doc_id": "compression-gzip-brotli",
+      "title": "Choosing Gzip vs Brotli for API Responses",
+      "body": "Enable Brotli compression for static frontend assets and fast gzip or zstd levels for dynamic JSON APIs. Skip compressing already-compressed binary payloads and tiny responses under 1 KB.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "python-rss-growth",
+      "query": "python memory leak rss growth tracemalloc",
+      "doc_id": "api-gateway-throttling",
+      "title": "API Gateway Burst Limits and Per-Tenant Quotas",
+      "body": "Isolate noisy neighbors at the edge gateway using sliding-window counters keyed on tenant ID and route group. Emit metrics on rejected 429 requests to differentiate attacks from growth.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "python-rss-growth",
+      "query": "python memory leak rss growth tracemalloc",
+      "doc_id": "python-virtualenv-setup",
+      "title": "Local Python Tooling and Testing Standards",
+      "body": "Standardize local development with Python 3.12 virtual environments, pinned lockfiles, ruff formatting, type checks, and deterministic unit tests runnable offline with zero cloud keys.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "python-rss-growth",
+      "query": "python memory leak rss growth tracemalloc",
+      "doc_id": "queue-poison-message-alert",
+      "title": "Alerting on Dead-Letter Queue Growth",
+      "body": "Notify service owners whenever dead-letter queue depth rises above zero for five minutes. Include sample message metadata, original queue name, and safe replay command links.",
+      "retrieved_by": [
+        "bm25"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "rate-limit-headers",
+      "query": "rate limit 429 retry after headers",
+      "doc_id": "http-timeout-retries",
+      "title": "Configuring HTTP Client Timeouts and Retries",
+      "body": "Always define separate connect and read timeouts on outbound HTTP requests. Retry only idempotent failures (429, 502, 503, 504) using capped exponential backoff with jitter and retry budgets.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "rate-limit-headers",
+      "query": "rate limit 429 retry after headers",
+      "doc_id": "mfa-recovery-flow",
+      "title": "MFA Enrollment and Recovery Code Security",
+      "body": "Support WebAuthn passkeys and TOTP authenticators alongside single-use hashed recovery codes. Rate-limit verification attempts and trigger security notifications whenever a factor is removed.",
+      "retrieved_by": [
+        "bm25"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "rate-limit-headers",
+      "query": "rate limit 429 retry after headers",
+      "doc_id": "rabbitmq-dlq-reprocessing",
+      "title": "RabbitMQ Dead-Letter Queue Reprocessing",
+      "body": "Route poison-pill messages into a dead-letter exchange after bounded retries instead of stalling workers. Inspect failure headers, fix the bug, and replay DLQ entries at a controlled rate.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "redis-memory",
+      "query": "redis cache eviction memory ttl",
+      "doc_id": "read-through-cache-pattern",
+      "title": "Write-Through vs Cache-Aside Patterns",
+      "body": "Compare lazy cache-aside reads with eager write-through updates for user profile services. Handle dual-write consistency races using versioned cache keys and short TTL safety nets.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "safe-schema-change",
+      "query": "zero downtime schema change nullable backfill",
+      "doc_id": "jwt-rotation-guide",
+      "title": "JWT Signing Key Rotation Guide",
+      "body": "Rotate RS256 signing keys with zero downtime. Publish the new public key in the JWKS endpoint, wait for cache TTL expiration, switch token signing to the new key id, and retire the expired key after verifying active sessions.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "saml-login-outage",
+      "query": "enterprise saml idp certificate expire login",
+      "doc_id": "ssh-key-management",
+      "title": "SSH Bastion Key Rotation and Certificate Auth",
+      "body": "Replace long-lived static SSH keys with short-lived SSH certificates signed by an internal certificate authority. Audit bastion login events and revoke departed engineers automatically via SSO group sync.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "secret-leaked-git",
+      "query": "credential committed git revoke compromise",
+      "doc_id": "outbox-event-publishing",
+      "title": "Transactional Outbox for Reliable Event Publishing",
+      "body": "Guarantee database writes and broker messages never diverge by inserting domain events into an outbox table in the same SQL transaction. A relay process publishes committed rows with at-least-once delivery.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "secret-leaked-git",
+      "query": "credential committed git revoke compromise",
+      "doc_id": "pg-password-rotation",
+      "title": "Database Service Password Rotation Procedure",
+      "body": "Rotate PostgreSQL application role credentials without outage using dual active passwords. Update secret store entries, restart stateless workers gradually, verify zero auth failures, and revoke the old role password.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "slow-sql-explain",
+      "query": "slow sql query explain buffers index",
+      "doc_id": "search-index-alias-swap",
+      "title": "Zero-Downtime Search Index Rebuilding",
+      "body": "Reindex full-text search documents into a versioned index with updated analyzer mappings, verify query relevance offline, then atomically swap the read alias to prevent downtime or stale schema errors.",
+      "retrieved_by": [
+        "bm25",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "slow-sql-explain",
+      "query": "slow sql query explain buffers index",
+      "doc_id": "service-latency-debugging",
+      "title": "Debugging Sudden p95 API Latency Spikes",
+      "body": "Triage slow endpoints systematically using OpenTelemetry traces, upstream connection pool waits, database slow-query logs, GC pauses, and recent canary deployment diffs.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "ssh-static-keys",
+      "query": "replace static ssh keys short lived certificate",
+      "doc_id": "api-auth-key-deprecation",
+      "title": "Legacy Static API Token Deprecation Notice",
+      "body": "Sunset plan for un-scoped static API tokens in favor of short-lived OAuth bearer tokens and scoped customer keys. Includes migration checklist and 401 troubleshooting pointers.",
+      "retrieved_by": [
+        "bm25",
+        "keyword_overlap",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "thundering-herd-cache",
+      "query": "thundering herd popular key expires simultaneously",
+      "doc_id": "api-key-lifecycle",
+      "title": "Customer API Key Rotation and Scoping",
+      "body": "Generate hashed API keys with least-privilege scopes and explicit expiration dates. Support overlapping primary and secondary keys during rotation so customer integrations migrate without service disruption.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "thundering-herd-cache",
+      "query": "thundering herd popular key expires simultaneously",
+      "doc_id": "cdn-cache-invalidation",
+      "title": "CDN Cache Invalidation Playbook",
+      "body": "Purge stale static assets across edge regions using versioned asset hashes and surrogate key headers. Avoid full wildcard purges during peak traffic to protect origin latency.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "thundering-herd-cache",
+      "query": "thundering herd popular key expires simultaneously",
+      "doc_id": "jwt-rotation-guide",
+      "title": "JWT Signing Key Rotation Guide",
+      "body": "Rotate RS256 signing keys with zero downtime. Publish the new public key in the JWKS endpoint, wait for cache TTL expiration, switch token signing to the new key id, and retire the expired key after verifying active sessions.",
+      "retrieved_by": [
+        "bm25",
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "thundering-herd-cache",
+      "query": "thundering herd popular key expires simultaneously",
+      "doc_id": "redis-cluster-sharding",
+      "title": "Redis Cluster Slot Migration and Resharding",
+      "body": "Scale in-memory throughput by partitioning hash slots across Redis shards. Use hash tags for multi-key commands and watch for cross-slot errors and hot-key skew after scaling out.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "thundering-herd-cache",
+      "query": "thundering herd popular key expires simultaneously",
+      "doc_id": "security-key-inventory",
+      "title": "Cryptographic Key and Certificate Inventory",
+      "body": "Central inventory tracking TLS certificates, JWT signing keys, SSH CAs, HMAC webhook secrets, and KMS master keys with owners, rotation cadence, and automated expiry alerts.",
+      "retrieved_by": [
+        "bm25"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "timeout-ambiguous",
+      "query": "timeout retry",
+      "doc_id": "api-pagination-performance",
+      "title": "Indexing Deep Pagination and Filter Queries",
+      "body": "Fix slow page-100 list API calls caused by large offsets and unsorted filters. Combine covering indexes, cursor tokens, and query timeout guards to keep p95 latency predictable.",
+      "retrieved_by": [
+        "keyword_overlap"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "timeout-ambiguous",
+      "query": "timeout retry",
+      "doc_id": "tail-latency-hedging",
+      "title": "Cutting Tail Latency with Request Hedging",
+      "body": "Reduce p99 read latency on multi-replica storage calls by issuing a hedged retry after the p95 delay threshold. Restrict hedging strictly to idempotent reads and cap total retry amplification.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "timeout-ambiguous",
+      "query": "timeout retry",
+      "doc_id": "webhook-retry-backoff",
+      "title": "Webhook Retry Queue and Backoff Design",
+      "body": "Handle downstream timeouts in the webhook delivery queue using exponential backoff with jitter, dead-letter queues after five attempts, idempotency keys, and alerting when consumer lag exceeds ten minutes.",
+      "retrieved_by": [
+        "bm25"
+      ],
+      "grade": null
+    },
+    {
+      "query_id": "webhook-lag",
+      "query": "webhook retry queue backoff lag",
+      "doc_id": "http-timeout-retries",
+      "title": "Configuring HTTP Client Timeouts and Retries",
+      "body": "Always define separate connect and read timeouts on outbound HTTP requests. Retry only idempotent failures (429, 502, 503, 504) using capped exponential backoff with jitter and retry budgets.",
+      "retrieved_by": [
+        "tfidf"
+      ],
+      "grade": null
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "comparison": "tfidf_vs_bm25",
+  "system_a": "tfidf",
+  "system_b": "bm25",
+  "metric": "ndcg@3",
+  "cutoff": 3,
+  "n_queries": 34,
+  "mean_diff": 0.001310325870145731,
+  "wins": 7,
+  "losses": 6,
+  "ties": 21,
+  "bootstrap_ci_95": {
+    "confidence_level": 0.95,
+    "n_resamples": 10000,
+    "seed": 42,
+    "lower": -0.021029874153112756,
+    "upper": 0.025394320144032752
+  },
+  "randomization_test": {
+    "test": "two-sided paired randomization (sign-flip)",
+    "n_iterations": 100000,
+    "seed": 42,
+    "nonzero_pairs": 13,
+    "exceedances": 91569,
+    "p_value": 0.9156908430915691
+  },
+  "statistically_significant_at_0_05": false,
+  "interpretation": "No statistically significant difference at alpha=0.05 between tfidf and bm25 (mean diff=+0.001310, 95% CI=[-0.021030, +0.025394], p=0.9157). The 95% confidence interval includes zero, so the small observed difference cannot be distinguished from random variation across these queries.",
+  "per_query": [
+    {
+      "query": "backup-restore",
+      "tfidf": 1.0,
+      "bm25": 1.0,
+      "diff": 0.0
+    },
+    {
+      "query": "browser-cors-error",
+      "tfidf": 0.9173194127129571,
+      "bm25": 0.9828422279067397,
+      "diff": -0.06552281519378256
+    },
+    {
+      "query": "cache-ambiguous",
+      "tfidf": 0.5741883268371216,
+      "bm25": 0.688482449852666,
+      "diff": -0.11429412301554442
+    },
+    {
+      "query": "canary-rollback",
+      "tfidf": 1.0,
+      "bm25": 0.9721212198129313,
+      "diff": 0.027878780187068686
+    },
+    {
+      "query": "compromised-jwt-revoke",
+      "tfidf": 0.7984848580994974,
+      "bm25": 0.9467676761267002,
+      "diff": -0.14828281802720278
+    },
+    {
+      "query": "customer-api-key-rotate",
+      "tfidf": 0.8124242481930318,
+      "bm25": 0.8124242481930318,
+      "diff": 0.0
+    },
+    {
+      "query": "db-bloat-wraparound",
+      "tfidf": 0.9173194127129571,
+      "bm25": 0.9173194127129571,
+      "diff": 0.0
+    },
+    {
+      "query": "db-conn-exhausted",
+      "tfidf": 0.8609101556836468,
+      "bm25": 0.8609101556836468,
+      "diff": 0.0
+    },
+    {
+      "query": "db-deadlock-timeout",
+      "tfidf": 0.95583058934618,
+      "bm25": 0.95583058934618,
+      "diff": 0.0
+    },
+    {
+      "query": "db-failover",
+      "tfidf": 0.7984848580994974,
+      "bm25": 0.9049495058460971,
+      "diff": -0.1064646477465997
+    },
+    {
+      "query": "deploy-dropped-requests",
+      "tfidf": 0.9467676761267002,
+      "bm25": 0.9467676761267002,
+      "diff": 0.0
+    },
+    {
+      "query": "duplicate-payment-post",
+      "tfidf": 0.9224037382324788,
+      "bm25": 0.9224037382324788,
+      "diff": 0.0
+    },
+    {
+      "query": "gateway-502-504",
+      "tfidf": 0.9037794402528602,
+      "bm25": 1.0,
+      "diff": -0.09622055974713983
+    },
+    {
+      "query": "infra-manual-drift",
+      "tfidf": 1.0,
+      "bm25": 1.0,
+      "diff": 0.0
+    },
+    {
+      "query": "kafka-backlog",
+      "tfidf": 0.9173194127129571,
+      "bm25": 0.9173194127129571,
+      "diff": 0.0
+    },
+    {
+      "query": "key-rotation-ambiguous",
+      "tfidf": 0.9225796957885676,
+      "bm25": 1.0,
+      "diff": -0.07742030421143242
+    },
+    {
+      "query": "pod-exit-137",
+      "tfidf": 0.7984848580994974,
+      "bm25": 0.7984848580994974,
+      "diff": 0.0
+    },
+    {
+      "query": "pod-startup-loop",
+      "tfidf": 0.9580414003446834,
+      "bm25": 0.9580414003446834,
+      "diff": 0.0
+    },
+    {
+      "query": "poison-message-dlq",
+      "tfidf": 1.0,
+      "bm25": 1.0,
+      "diff": 0.0
+    },
+    {
+      "query": "purge-edge-assets",
+      "tfidf": 0.8609101556836468,
+      "bm25": 0.8609101556836468,
+      "diff": 0.0
+    },
+    {
+      "query": "python-rss-growth",
+      "tfidf": 0.9467676761267002,
+      "bm25": 0.9467676761267002,
+      "diff": 0.0
+    },
+    {
+      "query": "rate-limit-headers",
+      "tfidf": 1.0,
+      "bm25": 0.8556691603792903,
+      "diff": 0.1443308396207097
+    },
+    {
+      "query": "redis-memory",
+      "tfidf": 1.0,
+      "bm25": 0.938506417451168,
+      "diff": 0.06149358254883197
+    },
+    {
+      "query": "safe-schema-change",
+      "tfidf": 0.9721212198129313,
+      "bm25": 0.9721212198129313,
+      "diff": 0.0
+    },
+    {
+      "query": "saml-login-outage",
+      "tfidf": 0.9467676761267002,
+      "bm25": 0.9467676761267002,
+      "diff": 0.0
+    },
+    {
+      "query": "secret-leaked-git",
+      "tfidf": 1.0,
+      "bm25": 0.938506417451168,
+      "diff": 0.06149358254883197
+    },
+    {
+      "query": "slow-sql-explain",
+      "tfidf": 0.7984848580994974,
+      "bm25": 0.7984848580994974,
+      "diff": 0.0
+    },
+    {
+      "query": "ssh-static-keys",
+      "tfidf": 0.9828422279067397,
+      "bm25": 0.9828422279067397,
+      "diff": 0.0
+    },
+    {
+      "query": "stale-reads-replica",
+      "tfidf": 1.0,
+      "bm25": 1.0,
+      "diff": 0.0
+    },
+    {
+      "query": "thundering-herd-cache",
+      "tfidf": 0.9224037382324788,
+      "bm25": 0.8609101556836468,
+      "diff": 0.06149358254883197
+    },
+    {
+      "query": "timeout-ambiguous",
+      "tfidf": 0.8579514172105233,
+      "bm25": 0.6151177610114408,
+      "diff": 0.24283365619908248
+    },
+    {
+      "query": "tls-renewal",
+      "tfidf": 1.0,
+      "bm25": 1.0,
+      "diff": 0.0
+    },
+    {
+      "query": "token-rotation",
+      "tfidf": 0.8656565720663316,
+      "bm25": 0.8656565720663316,
+      "diff": 0.0
+    },
+    {
+      "query": "webhook-lag",
+      "tfidf": 1.0,
+      "bm25": 0.9467676761267002,
+      "diff": 0.05323232387329979
+    }
+  ]
+}

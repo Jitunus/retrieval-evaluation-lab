@@ -76,11 +76,26 @@ def execute_experiment(
     k: int = 3,
     write_outputs: bool = True,
     examples_dir: Path = EXAMPLES_DIR,
+    judgments_path: Path | None = None,
+    report_out: Path | None = None,
 ) -> dict[str, Any]:
-    """Execute all three retrievers and return the evaluation report."""
+    """Execute all three retrievers and return the evaluation report.
+
+    Args:
+        k: Positive integer cutoff.
+        write_outputs: When ``True``, write ranking files and the report JSON.
+            When ``judgments_path`` or ``report_out`` is customized, ranking
+            files are left untouched unless written via the default run.
+        examples_dir: Directory containing ``corpus.json``, ``queries.json``,
+            and default ``judgments.json``.
+        judgments_path: Optional path to an expanded human judgments JSON file.
+            Defaults to ``examples_dir / "judgments.json"``.
+        report_out: Optional output path for the generated report JSON.
+    """
     corpus = _load_json(examples_dir / "corpus.json")
     queries = _load_json(examples_dir / "queries.json")
-    judgments = _load_json(examples_dir / "judgments.json")
+    resolved_judgments = judgments_path if judgments_path is not None else examples_dir / "judgments.json"
+    judgments = _load_json(resolved_judgments)
 
     rankings_by_system = run_all_retrievers(corpus, queries, top_k=k)
     systems_metrics = compare_systems(rankings_by_system, judgments, k)
@@ -114,10 +129,13 @@ def execute_experiment(
     }
 
     if write_outputs:
-        _write_json(examples_dir / "baseline_rankings.json", rankings_by_system["keyword_overlap"])
-        _write_json(examples_dir / "tfidf_rankings.json", rankings_by_system["tfidf"])
-        _write_json(examples_dir / "candidate_rankings.json", rankings_by_system["bm25"])
-        _write_json(examples_dir / "report.json", report)
+        if judgments_path is None and report_out is None:
+            _write_json(examples_dir / "baseline_rankings.json", rankings_by_system["keyword_overlap"])
+            _write_json(examples_dir / "tfidf_rankings.json", rankings_by_system["tfidf"])
+            _write_json(examples_dir / "candidate_rankings.json", rankings_by_system["bm25"])
+            _write_json(examples_dir / "report.json", report)
+        elif report_out is not None:
+            _write_json(report_out, report)
 
     return report
 
@@ -170,6 +188,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--k", type=int, default=3, help="Evaluation cutoff (default: 3).")
     parser.add_argument(
+        "--judgments",
+        type=Path,
+        default=None,
+        help="Optional path to an expanded judgments JSON file.",
+    )
+    parser.add_argument(
+        "--report-out",
+        type=Path,
+        default=None,
+        help="Optional output path for the report JSON (does not overwrite baseline artifacts).",
+    )
+    parser.add_argument(
         "--no-write",
         action="store_true",
         help="Print summary without rewriting JSON artifacts.",
@@ -182,12 +212,21 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        report = execute_experiment(k=args.k, write_outputs=not args.no_write)
+        report = execute_experiment(
+            k=args.k,
+            write_outputs=not args.no_write,
+            judgments_path=args.judgments,
+            report_out=args.report_out,
+        )
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 2
 
+    if args.judgments is not None:
+        print(f"Judgments: {args.judgments}")
     print(_format_summary(report))
+    if not args.no_write and args.report_out is not None:
+        print(f"\nReport written to: {args.report_out}")
     return int(args.fail_on_regression and report["regressions"] > 0)
 
 
